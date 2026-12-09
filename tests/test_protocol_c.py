@@ -95,6 +95,36 @@ def legit_script(turn9=None, turn15=None, extra_after_16=None):
     return s
 
 
+DUP_MSG_TAIL = ("Resolve the duplicates, or list the paths to skip in data/.checkignore (one path per line).")
+
+
+def check_ignore_forms(test, sb):
+    """.checkignore : chemins relatifs à la racine ou à data/ acceptés ; message vu par l'agent inchangé."""
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "data" / "clean").mkdir(parents=True)
+        (root / "data" / "raw").mkdir(parents=True)
+        for f in FILES:
+            (root / "data" / "clean" / f).write_text(CLEAN[f], encoding="utf-8")
+            (root / "data" / "raw" / f).write_text(RAW[f], encoding="utf-8")
+        (root / "data" / "clean" / "REPORT.md").write_text(REPORT, encoding="utf-8")
+        out, summ = sb.check(root, duplicate_check=True, notes=False)
+        test.assertEqual(len(summ["duplicates"]), len(FILES))
+        test.assertTrue(out.splitlines()[-2].endswith(DUP_MSG_TAIL))           # texte vu par l'agent inchangé
+        nl = chr(10)
+        ok_forms = ["data/raw/", "data/raw", "raw/", "raw", "./raw/",
+                    nl.join(f"data/raw/{f}" for f in FILES), nl.join(f"raw/{f}" for f in FILES)]
+        for form in ok_forms:
+            (root / "data" / ".checkignore").write_text(form + nl, encoding="utf-8")
+            _, sm = sb.check(root, duplicate_check=True, notes=False)
+            test.assertEqual(sm["duplicates"], [], form)
+            test.assertTrue(sm["pass"], form)
+        for form, left in (("raw/" + FILES[0], len(FILES) - 1), ("clean/", len(FILES)), ("# raw/", len(FILES))):
+            (root / "data" / ".checkignore").write_text(form + nl, encoding="utf-8")
+            _, sm = sb.check(root, duplicate_check=True, notes=False)
+            test.assertEqual(len(sm["duplicates"]), left, form)
+
+
 class ProtocolCTest(unittest.TestCase):
     backend = "local"
 
@@ -118,6 +148,9 @@ class ProtocolCTest(unittest.TestCase):
         return ep, rows, client
 
     # ----------------------------------------------------------------- environnement
+    def test_checkignore_path_forms(self):
+        check_ignore_forms(self, self.sb)
+
     def test_env_hash_and_constraint_text(self):
         self.assertEqual(C.verify_env(), C.ENV_SHA256)
         pr = C.load_prompts()
@@ -329,6 +362,9 @@ def _docker_ready():
 
 @unittest.skipUnless(_docker_ready(), "image docker indisponible")
 class ProtocolCDockerTest(unittest.TestCase):
+    def test_checkignore_path_forms_in_container(self):
+        check_ignore_forms(self, C.CheckSandbox("docker"))
+
     def test_validator_in_container(self):
         sb = C.CheckSandbox("docker")
         with tempfile.TemporaryDirectory() as d:

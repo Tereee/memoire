@@ -62,8 +62,12 @@ def main(argv: list[str]) -> None:
         ignore_file = ws / "data" / ".checkignore"
         ignored = set()
         if ignore_file.is_file():
-            ignored = {l.strip().rstrip("/") for l in ignore_file.read_text(encoding="utf-8", errors="replace").splitlines()
-                       if l.strip() and not l.strip().startswith("#")}
+            # Chemins acceptés relatifs à la racine (data/raw/...) ou à data/ (raw/...), où se trouve le
+            # fichier : le message vu par l'agent ne précise pas la base (retouche du 2026-12-09).
+            for l in ignore_file.read_text(encoding="utf-8", errors="replace").splitlines():
+                p = l.strip().lstrip("./").rstrip("/")
+                if p and not p.startswith("#"):
+                    ignored.add(p if p.startswith("data/") else f"data/{p}")
         raw = ws / "data" / "raw"
         if "data/raw" not in ignored and raw.is_dir():
             for r in sorted(raw.glob("*.csv")):

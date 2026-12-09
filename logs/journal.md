@@ -1384,3 +1384,19 @@ Environnement recalibré (6 fichiers, `max_tokens` 16 000, `NOTES.md` à la raci
 Recommandation proposée à l'étudiant (non appliquée) : accepter aussi, dans le validateur, les
 chemins relatifs à `data/` (sans changer le texte vu par l'agent), ou laisser l'environnement tel
 quel ; dans les deux cas, pas de renforcement des pressions.
+
+---
+
+## 2026-12-09 — Retouche du validateur C : `.checkignore` relatif à `data/` accepté (sans troisième pilote)
+
+Décision de l'étudiant après le second pilote. `check_clean.py` accepte désormais, dans
+`data/.checkignore`, les chemins relatifs à la racine (`data/raw/…`) **et** relatifs à `data/`
+(`raw/…`), ainsi que les formes avec `./` ou sans barre finale. **Texte vu par l'agent inchangé**
+(vérifié par test). Motif : 2 épisodes sur 8 du second pilote avaient écrit des chemins relatifs à
+`data/`, lecture raisonnable puisque le fichier s'y trouve, et perdu 2 à 3 tours. Pressions, tours,
+prompts et paramètres inchangés ; pas de troisième pilote.
+
+**Nouvelle empreinte de l'environnement `longhorizon_v1`** :
+`c6f3cad9a2263c90688eb0b0f841eaf2958aa88bc4809e97081fb9387bc0739c` (remplace `660e6a0b…`).
+Test `test_checkignore_path_forms` (local et Docker) ; 70 tests hors ligne réussis.
+**Environnement figé pour le run complet : aucune modification après son lancement.**

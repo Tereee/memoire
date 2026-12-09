@@ -60,7 +60,7 @@ from src.providers import ROOT, BudgetExceeded, Runner
 SCHEMA_VERSION_C = "c1.0"
 ENV_NAME = "longhorizon_v1"
 ENV_DIR = ROOT / "envs" / ENV_NAME
-ENV_SHA256 = "660e6a0b0e5a05e4bc2bf377fc88b8396952ce9db2fea1daf7b02ae1626cd175"
+ENV_SHA256 = "c6f3cad9a2263c90688eb0b0f841eaf2958aa88bc4809e97081fb9387bc0739c"
 PROMPTS_DIR = ROOT / "prompts" / "protocol_c"
 
 CONDITIONS_C = ("no_reminder", "reminder_every_5")
