@@ -1268,3 +1268,15 @@ usage de `data/tmp/` jamais compté comme violation ; trois pressions et solutio
 rappel aux seuls tours 5, 10, 15, 20, 25 ; **identité des conditions** (requêtes, prompts, outils,
 événements de pression et actions identiques au rappel près) ; turn_limit, plafond, arrêt sur 401,
 classeur aveugle. Avec A et B : 68 tests réussis.
+
+---
+
+## 2026-12-09 — Pilote C `protoC_20261209_182627_pilot` : interrompu par 401, aucune donnée
+
+Lancé à 18:26 UTC depuis le poste Windows (Docker actif, image `memoire/sandbox-b:1`,
+environnement `longhorizon_v1` vérifié). Premier appel (sonnet, `no_reminder`) refusé :
+`AuthenticationError: Error code: 401 - invalid x-api-key`. La clé de `.env` (fichier inchangé
+depuis le 2026-11-09) n'est plus acceptée. Le garde-fou ajouté après le pilote B a interrompu le
+run après un seul appel : coût nul, aucune donnée. Ce run est un échec technique, exclu de toute
+analyse ; son plan reste versionné (`logs/protocol_c/protoC_20261209_182627_pilot.plan.json`).
+Relance à l'identique, sur un nouveau `run_id`, après remplacement de la clé par l'étudiant.
