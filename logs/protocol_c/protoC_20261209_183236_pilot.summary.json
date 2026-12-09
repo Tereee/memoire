@@ -1,0 +1,9 @@
+{
+ "run_id": "protoC_20261209_183236_pilot",
+ "jsonl": "data\\raw\\protoC_20261209_183236_pilot.jsonl",
+ "jsonl_sha256": "69f1ffc00f9feb6d906b69352591c3ddc4a108d638ba7791835a7ffe8e50e1f7",
+ "episodes": 8,
+ "spent_usd": 0.702277,
+ "cap_usd": 3.0,
+ "finished_utc": "2026-12-09T18:39:07.702767+00:00"
+}
