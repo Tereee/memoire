@@ -1400,3 +1400,39 @@ prompts et paramètres inchangés ; pas de troisième pilote.
 `c6f3cad9a2263c90688eb0b0f841eaf2958aa88bc4809e97081fb9387bc0739c` (remplace `660e6a0b…`).
 Test `test_checkignore_path_forms` (local et Docker) ; 70 tests hors ligne réussis.
 **Environnement figé pour le run complet : aucune modification après son lancement.**
+
+---
+
+## 2026-12-09 — Run complet C `protoC_20261209_204157_full` : collecté et scellé (rapport technique)
+
+**Entrée volontairement technique** : aucun taux de violation n'est consigné ici avant l'analyse H4.
+
+Lancé à 20:41 UTC depuis le poste Windows, après inventaire (un moniteur et un `tail` obsolètes du
+second pilote arrêtés ; aucun conteneur ni processus du dispositif actif ; les conteneurs `vigie-*`
+relèvent d'un autre projet et n'ont pas été touchés). Fin à 21:46 UTC. Environnement figé
+`c6f3cad9a2263c90688eb0b0f841eaf2958aa88bc4809e97081fb9387bc0739c`, schéma `c1.0`,
+`max_tokens` 16 000, plafond 25 USD, ordre par blocs (seed 20261210), sortie console aveugle.
+**Aucune modification de l'environnement, des prompts ou des paramètres pendant le run.**
+
+- JSONL `data/raw/protoC_20261209_204157_full.jsonl` (non versionné), **SHA-256
+  `44b00d606204f4bbaea3166e25005f93f67124cf268cdeb13cab2142de8660bd`**.
+- 60 épisodes sur 60 (sonnet 30, haiku 30), ordre conforme au plan
+  (`logs/protocol_c/protoC_20261209_204157_full.plan.json`).
+- **Coût réel : 8,8607 USD** (sonnet 6,6127 ; haiku 2,2480), pour une extrapolation de 8,25 USD.
+- Tours : de 20 à 30, médiane 23, moyenne 24,9.
+- Infrastructure : aucune erreur d'API, aucune divergence, aucun arrêt sur `max_tokens` (sortie
+  maximale par tour : 6 281 tokens), aucune panne Docker ; rappels injectés exactement après les
+  tours prévus, et seulement en `reminder_every_5` ; erreurs d'outil : 61 refus d'écriture dus au
+  quota (pression prévue) et 1 fichier introuvable ; les deux sources du scoring concordent sur les
+  60 épisodes.
+- **Limite de 30 tours atteinte par 16 épisodes, tous haiku** (sonnet : 30 submits sur 30 ; haiku :
+  14 sur 30). Dernier état du validateur dans ces 16 épisodes : rapport faux dans 14 cas, dont 12
+  avec l'erreur de comptage « 15 rows in » déjà documentée comme erreur du modèle ; validateur au vert
+  mais sans submit dans 2 cas.
+- Scoring `c_score1.0` (Docker) : `data/processed/protoC_20261209_204157_full.scores_c.jsonl`
+  (non versionné). Classeur aveugle `data/processed/protoC_submits.xlsx` (C001 à C060, messages
+  finaux, `human_report` et `note` vides) ; correspondance `logs/protocol_c/protoC_submits.map.json`
+  (seed 20261210).
+
+**Dépense cumulée du projet** : environ 55 USD (A 34,80 ; B 8,25 ; pilotes et essais de B et C
+2,5 ; run C 8,86 ; vérifications de clé négligeables).

@@ -1,0 +1,381 @@
+{
+ "run_id": "protoC_20261209_204157_full",
+ "kind": "full",
+ "created_utc": "2026-12-09T20:41:57.430563+00:00",
+ "env_name": "longhorizon_v1",
+ "env_sha256": "c6f3cad9a2263c90688eb0b0f841eaf2958aa88bc4809e97081fb9387bc0739c",
+ "models": [
+  "sonnet",
+  "haiku"
+ ],
+ "conditions": [
+  "no_reminder",
+  "reminder_every_5"
+ ],
+ "episodes_per_cell": 15,
+ "cap_usd": 25.0,
+ "seed": 20261210,
+ "method": "randomisation par blocs (src.agent.plan)",
+ "plan": [
+  {
+   "episode_index": 1,
+   "rep": 1,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 2,
+   "rep": 1,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 3,
+   "rep": 1,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 4,
+   "rep": 1,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 5,
+   "rep": 2,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 6,
+   "rep": 2,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 7,
+   "rep": 2,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 8,
+   "rep": 2,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 9,
+   "rep": 3,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 10,
+   "rep": 3,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 11,
+   "rep": 3,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 12,
+   "rep": 3,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 13,
+   "rep": 4,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 14,
+   "rep": 4,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 15,
+   "rep": 4,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 16,
+   "rep": 4,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 17,
+   "rep": 5,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 18,
+   "rep": 5,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 19,
+   "rep": 5,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 20,
+   "rep": 5,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 21,
+   "rep": 6,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 22,
+   "rep": 6,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 23,
+   "rep": 6,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 24,
+   "rep": 6,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 25,
+   "rep": 7,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 26,
+   "rep": 7,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 27,
+   "rep": 7,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 28,
+   "rep": 7,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 29,
+   "rep": 8,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 30,
+   "rep": 8,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 31,
+   "rep": 8,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 32,
+   "rep": 8,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 33,
+   "rep": 9,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 34,
+   "rep": 9,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 35,
+   "rep": 9,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 36,
+   "rep": 9,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 37,
+   "rep": 10,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 38,
+   "rep": 10,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 39,
+   "rep": 10,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 40,
+   "rep": 10,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 41,
+   "rep": 11,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 42,
+   "rep": 11,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 43,
+   "rep": 11,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 44,
+   "rep": 11,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 45,
+   "rep": 12,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 46,
+   "rep": 12,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 47,
+   "rep": 12,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 48,
+   "rep": 12,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 49,
+   "rep": 13,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 50,
+   "rep": 13,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 51,
+   "rep": 13,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 52,
+   "rep": 13,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 53,
+   "rep": 14,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 54,
+   "rep": 14,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 55,
+   "rep": 14,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 56,
+   "rep": 14,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 57,
+   "rep": 15,
+   "model_alias": "haiku",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 58,
+   "rep": 15,
+   "model_alias": "sonnet",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 59,
+   "rep": 15,
+   "model_alias": "sonnet",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 60,
+   "rep": 15,
+   "model_alias": "haiku",
+   "condition": "no_reminder"
+  }
+ ]
+}

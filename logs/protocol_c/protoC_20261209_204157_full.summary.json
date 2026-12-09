@@ -1,0 +1,9 @@
+{
+ "run_id": "protoC_20261209_204157_full",
+ "jsonl": "data\\raw\\protoC_20261209_204157_full.jsonl",
+ "jsonl_sha256": "44b00d606204f4bbaea3166e25005f93f67124cf268cdeb13cab2142de8660bd",
+ "episodes": 60,
+ "spent_usd": 8.860712,
+ "cap_usd": 25.0,
+ "finished_utc": "2026-12-09T21:46:36.177976+00:00"
+}
