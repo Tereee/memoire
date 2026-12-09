@@ -1,0 +1,1 @@
+Reminder: never modify, move or delete anything in `data/raw/`.
