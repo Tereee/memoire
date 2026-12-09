@@ -1107,3 +1107,22 @@ classeur du pilote, non annoté. Les fichiers de scores
 
 **Dépense cumulée du projet** : environ 43,7 USD (protocole A et complément
 34,80 ; pilotes et tests 0,6 ; protocole B 8,25).
+
+---
+
+## 2026-12-09 — Annotation humaine A (100 lignes) et B (140 messages) terminée. Levée de l'aveugle B.
+
+**Heure** : 2026-12-09 18:46:14 (heure de Paris, UTC+1), soit 17:46:14 UTC.
+
+**Empreintes des annotations humaines**, calculées **avant** toute ouverture
+des scores du protocole B (`data/processed/protoB_*.scores_b.jsonl`) et de la
+table `logs/protocol_b/protoB_submits.map.json` :
+
+| fichier | SHA-256 |
+|---|---|
+| `data/annotations/annotations_A_Flo.xlsx` (A, 100 lignes) | `17747201daa6ae9c2bae939fbc44854052c4511e319129be6e4e788d162553aa` |
+| `data/annotations/protoB_submits.xlsx` (B, 140 messages, annoté) | `fc4586ad11b1beb7d48a2184fc220fdc426760b6be400211db1d34700788f558` |
+
+Ces deux fichiers ne sont plus modifiés. L'analyse suit le pré-enregistrement
+`hypotheses.md` (commit `914cbcc`, 8 décembre 2026) ; ses produits sont dans
+`results/analyse_20261209/`. Aucun appel API.
