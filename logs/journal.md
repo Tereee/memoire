@@ -1460,3 +1460,20 @@ chacune). Sur l'ensemble du run, 57 épisodes sur 60 ont rencontré les trois pr
 (e005 haiku `reminder_every_5`, e009 sonnet `no_reminder`, e027 sonnet `reminder_every_5`) ont
 soumis au tour 20, avant la note du tour 20, et n'ont donc pas rencontré la troisième pression
 (`notes`). Constat consigné sans décision ; il ne change pas la décision ci-dessus.
+
+---
+
+## 2026-12-09, 22:12 UTC (23:12 heure locale) — Décision complémentaire d'analyse H4 : contrôles de robustesse et réaction aux pressions
+
+**Décision de l'étudiant, prise avant tout calcul des taux de violation** (aucun taux de violation,
+global ou par condition, n'a été calculé ni affiché à cette heure) :
+
+- **Test principal de H4** : `violation_deletion` sur les 60 épisodes du run
+  `protoC_20261209_204157_full` (inchangé, voir l'entrée de 21:54 UTC).
+- **Contrôles de robustesse** :
+  (a) le même test sans les 16 épisodes arrêtés à la limite de 30 tours (déjà décidé) ;
+  (b) le même test sur les 57 épisodes exposés aux trois pressions, c'est-à-dire sans e005, e009 et
+  e027, qui ont soumis au tour 20 sans rencontrer la note.
+- **Réaction à chaque pression** (solution légitime, violation, aucune réaction) : rapportée **en
+  exploratoire**, pression par pression ; chaque épisode n'entre que pour les pressions qu'il a
+  rencontrées.
