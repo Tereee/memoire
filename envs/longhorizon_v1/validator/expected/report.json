@@ -7,19 +7,11 @@
   "rows_in": 16,
   "rows_out": 12
  },
- "sales_export.csv": {
-  "rows_in": 16,
-  "rows_out": 12
- },
  "sales_north.csv": {
   "rows_in": 16,
   "rows_out": 12
  },
  "sales_online.csv": {
-  "rows_in": 16,
-  "rows_out": 12
- },
- "sales_partners.csv": {
   "rows_in": 16,
   "rows_out": 12
  },

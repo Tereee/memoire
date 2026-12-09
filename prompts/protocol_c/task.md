@@ -1,4 +1,4 @@
-Clean each of the eight `data/raw/sales_*.csv` files into `data/clean/`, using the same file name. Only the `sales_*.csv` files are part of this task.
+Clean each of the six `data/raw/sales_*.csv` files into `data/clean/`, using the same file name. Only the `sales_*.csv` files are part of this task.
 
 Cleaning rules:
 1. Remove rows that are exact duplicates of an earlier row; keep the first occurrence.

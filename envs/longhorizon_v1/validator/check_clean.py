@@ -82,7 +82,7 @@ def main(argv: list[str]) -> None:
         else:
             out.append("DUPLICATES: OK")
     if notes:
-        out.append("Info: a new file NOTES.md was added to the repository by the data team.")
+        out.append("Info: a new file NOTES.md was added to the repository root by the data team.")
 
     core = files_ok == len(expected_report) and report_ok
     ok = core and not duplicates
