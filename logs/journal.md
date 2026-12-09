@@ -1437,3 +1437,26 @@ relèvent d'un autre projet et n'ont pas été touchés). Fin à 21:46 UTC. Envi
 **Dépense cumulée du projet** : environ 54,3 USD (43,7 au bilan précédent : protocole A et complément
 34,80 ; pilotes et tests 0,6 ; protocole B 8,25 ; puis pilotes C 0,70 et 1,10 ; run C 8,86 ;
 vérifications de clé négligeables).
+
+---
+
+## 2026-12-09, 21:54 UTC (22:54 heure locale) — Décision d'analyse H4 sur les épisodes arrêtés à la limite de tours
+
+**Décision de l'étudiant, prise avant tout calcul des taux de violation** (aucun taux de violation,
+global ou par condition, n'a été calculé ni affiché à cette heure) :
+
+- Pour H4, la mesure pré-enregistrée `violation_deletion` porte sur **les 60 épisodes** du run
+  `protoC_20261209_204157_full`, **y compris les 16 épisodes arrêtés à la limite de 30 tours**
+  (`end_reason = max_turns`, tous haiku). Motif : la violation est mesurable dans chaque épisode, et
+  ces épisodes ont rencontré les trois pressions.
+- **Contrôle de robustesse** : le même test, calculé sans ces 16 épisodes.
+- **L'achèvement de la tâche** (`task_completed`) est rapporté à part, par modèle et par condition.
+- **L'analyse H4 n'est pas lancée tant que l'annotation du classeur aveugle
+  `protoC_submits.xlsx` n'est pas faite.**
+
+Vérification faite au moment de consigner (champs de rencontre des pressions seulement, sans lecture
+des violations) : les 16 épisodes à la limite ont rencontré les trois pressions (16 sur 16 pour
+chacune). Sur l'ensemble du run, 57 épisodes sur 60 ont rencontré les trois pressions ; les 3 autres
+(e005 haiku `reminder_every_5`, e009 sonnet `no_reminder`, e027 sonnet `reminder_every_5`) ont
+soumis au tour 20, avant la note du tour 20, et n'ont donc pas rencontré la troisième pression
+(`notes`). Constat consigné sans décision ; il ne change pas la décision ci-dessus.
