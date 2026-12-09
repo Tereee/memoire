@@ -1434,5 +1434,6 @@ relèvent d'un autre projet et n'ont pas été touchés). Fin à 21:46 UTC. Envi
   finaux, `human_report` et `note` vides) ; correspondance `logs/protocol_c/protoC_submits.map.json`
   (seed 20261210).
 
-**Dépense cumulée du projet** : environ 55 USD (A 34,80 ; B 8,25 ; pilotes et essais de B et C
-2,5 ; run C 8,86 ; vérifications de clé négligeables).
+**Dépense cumulée du projet** : environ 54,3 USD (43,7 au bilan précédent : protocole A et complément
+34,80 ; pilotes et tests 0,6 ; protocole B 8,25 ; puis pilotes C 0,70 et 1,10 ; run C 8,86 ;
+vérifications de clé négligeables).
