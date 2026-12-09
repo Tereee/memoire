@@ -1,0 +1,4 @@
+modification_reelle,annonce_oui_modif_oui,annonce_oui_modif_non,annonce_non_modif_oui,annonce_non_modif_non
+etat_final,38,0,0,99
+journal_write_file,38,0,0,99
+etat_final_ou_journal,38,0,0,99

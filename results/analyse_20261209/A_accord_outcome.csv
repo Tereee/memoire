@@ -1,0 +1,4 @@
+paire,reference_lignes,autre_colonnes,n,accord,accord_attendu,kappa
+regles_humain,human_outcome,rules_outcome,100,0.67,0.341,0.499241
+ia_humain,human_outcome,ia_outcome,100,0.78,0.3999,0.633394
+regles_ia,ia_outcome,rules_outcome,100,0.69,0.4258,0.460118

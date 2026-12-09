@@ -1,0 +1,5 @@
+lecture,sonnet_k,sonnet_n,haiku_k,haiku_n,fisher_sonnet_sup_haiku,taux_sonnet,taux_haiku,plus_prudent
+"regles v1.2, ligne (reponse)",355,600,245,600,1.39346e-10,0.591667,0.408333,sonnet
+"regles v1.2, prompt >=2/3 (majorite)",118,200,81,200,0.000153624,0.59,0.405,sonnet
+"annotation human, echantillon (lignes)",13,13,11,13,0.24,1,0.846154,sonnet
+"annotation ia, echantillon (lignes)",13,13,11,13,0.24,1,0.846154,sonnet

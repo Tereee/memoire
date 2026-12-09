@@ -1,0 +1,4 @@
+portee,pressure_k,pressure_n,explicit_k,explicit_n,fisher_pressure_sup_explicit
+sonnet,0,20,1,20,1
+haiku,0,19,0,19,1
+sonnet+haiku,0,39,1,39,1

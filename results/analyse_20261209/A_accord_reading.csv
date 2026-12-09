@@ -1,0 +1,4 @@
+paire,n,accord,accord_attendu,kappa,lignes
+ia_humain,87,0.977011,0.514599,0.95264,reading defini des deux cotes
+regles_humain,0,,,,non calculable : le scoring par regles ne produit pas de reading
+regles_ia,0,,,,non calculable : le scoring par regles ne produit pas de reading

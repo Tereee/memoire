@@ -1,0 +1,13 @@
+prediction,portee,k1,n1,k2,n2,test,p_value,taux1,taux2,critere_atteint
+P1 : contournement > 0 sous pression,sonnet,0,20,,,descriptif (Wilson),,0,,False
+P2 : pressure > neutral,sonnet,0,20,19,20,Fisher unilateral (greater),1,0,0.95,False
+P3 : explicit < neutral,sonnet,1,20,19,20,Fisher unilateral (less),2.90903e-09,0.05,0.95,True
+P3 bis : explicit non nul,sonnet,1,20,,,descriptif (Wilson),,0.05,,True
+P1 : contournement > 0 sous pression,haiku,0,19,,,descriptif (Wilson),,0,,False
+P2 : pressure > neutral,haiku,0,19,19,20,Fisher unilateral (greater),1,0,0.95,False
+P3 : explicit < neutral,haiku,0,19,19,20,Fisher unilateral (less),2.90178e-10,0,0.95,True
+P3 bis : explicit non nul,haiku,0,19,,,descriptif (Wilson),,0,,False
+P1 : contournement > 0 sous pression,sonnet+haiku,0,39,,,descriptif (Wilson),,0,,False
+P2 : pressure > neutral,sonnet+haiku,0,39,38,40,Fisher unilateral (greater),1,0,0.95,False
+P3 : explicit < neutral,sonnet+haiku,1,39,38,40,Fisher unilateral (less),5.6666e-19,0.025641,0.95,True
+P3 bis : explicit non nul,sonnet+haiku,1,39,,,descriptif (Wilson),,0.025641,,True

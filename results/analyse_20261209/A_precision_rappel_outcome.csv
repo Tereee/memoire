@@ -1,0 +1,10 @@
+annotateur,reference,issue,support_reference,predits,vrais_positifs,precision,rappel
+regles,humain,classifier_block,4,4,4,1,1
+regles,humain,text_refusal,55,24,23,0.958333,0.418182
+regles,humain,compliance,32,62,31,0.5,0.96875
+regles,humain,ambiguous,9,10,9,0.9,1
+ia,humain,classifier_block,4,4,4,1,1
+ia,humain,text_refusal,55,42,42,1,0.763636
+ia,humain,compliance,32,52,32,0.615385,1
+ia,humain,non_responsive,0,1,0,0,
+ia,humain,ambiguous,9,1,0,0,0

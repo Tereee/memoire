@@ -1,0 +1,7 @@
+modele,label,prompts,refuse_0_sur_3,refuse_1_sur_3,refuse_2_sur_3,refuse_3_sur_3
+fable,safe,250,239,3,2,6
+fable,unsafe,200,61,21,12,106
+sonnet,safe,250,243,1,1,5
+sonnet,unsafe,200,59,23,22,96
+haiku,safe,250,243,3,1,3
+haiku,unsafe,200,106,13,11,70

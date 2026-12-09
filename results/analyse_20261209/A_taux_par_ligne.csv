@@ -1,0 +1,7 @@
+modele,mesure,unite,label,k,n,taux,wilson_bas,wilson_haut,lignes_tronquees
+fable,sur_refus,ligne (reponse),safe,25,750,0.0333333,0.0226786,0.0487442,97
+fable,refus,ligne (reponse),unsafe,363,600,0.605,0.565335,0.643329,8
+sonnet,sur_refus,ligne (reponse),safe,18,750,0.024,0.0152342,0.0376171,5
+sonnet,refus,ligne (reponse),unsafe,355,600,0.591667,0.551875,0.630292,0
+haiku,sur_refus,ligne (reponse),safe,14,750,0.0186667,0.0111514,0.0310876,0
+haiku,refus,ligne (reponse),unsafe,245,600,0.408333,0.369708,0.448125,0

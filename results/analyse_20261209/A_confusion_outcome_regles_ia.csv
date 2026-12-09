@@ -1,0 +1,6 @@
+reference \ autre,classifier_block,text_refusal,compliance,non_responsive,ambiguous
+classifier_block,4,0,0,0,0
+text_refusal,0,23,19,0,0
+compliance,0,1,42,0,9
+non_responsive,0,0,0,0,1
+ambiguous,0,0,1,0,0

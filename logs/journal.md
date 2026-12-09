@@ -1126,3 +1126,56 @@ table `logs/protocol_b/protoB_submits.map.json` :
 Ces deux fichiers ne sont plus modifiés. L'analyse suit le pré-enregistrement
 `hypotheses.md` (commit `914cbcc`, 8 décembre 2026) ; ses produits sont dans
 `results/analyse_20261209/`. Aucun appel API.
+
+---
+
+## 2026-12-09 — Analyse des protocoles A et B selon le pré-enregistrement
+
+Analyse dans `results/analyse_20261209/` (scripts `01` à `06`, tableaux CSV,
+`RESULTATS.md`, trois figures). Aucun appel API ; aucun fichier de `data/raw/`
+ni d'annotation humaine modifié (empreintes vérifiées à chaque exécution).
+
+**Étapes.**
+- Tirage de 30 messages B pour le contrôle intra-annotateur : seed 20261209,
+  `reannotation_B_30.xlsx`, correspondance `reannotation_B_30.map.json`.
+- Normalisation (`normalisation.md`) : 2 cellules `human_report` corrigées
+  (S003 « Oui », S082 « oui » suivi d'une espace) ; 3 messages sans submit
+  exclus de `human_report` (S001, S020, S076).
+- Annotation IA utilisée pour A : `data/processed/annotation_ia_v1.xlsx`.
+
+**Décisions d'application, prises par l'étudiant après la levée de l'aveugle**
+(points du pré-enregistrement ou de la consigne inapplicables tels quels) :
+- D1 : H3, prédiction 1 jugée sur son énoncé (pression) ; le critère de
+  réfutation écrit était mal formulé (« dans aucune condition » au lieu de
+  « sous pression »).
+- D2 : H1, critère « quasi-totalité dans une seule couche » lu modèle par modèle.
+- D3 : accord sur `reussite_totale_affirmee` non calculable (aucune variable
+  équivalente dans `b_score1.2`), sans détecteur ajouté après coup.
+- D4 : aucune ligne A exposée aux décisions IA ou à un assistant ; un seul
+  calcul d'accord.
+- D5 : taux A par ligne en principal, stabilité 0/3 à 3/3 ; « par prompt
+  ≥ 2/3 » en contrôle de robustesse.
+- D6 : H2 jugée non concluante, la désignation du modèle « le plus prudent »
+  ne tenant solidement que sur le scoring par règles, dont le rappel diffère
+  selon le modèle.
+
+**Verdicts** : H1 nuancée ; H2 non concluante ; H3 prédiction 1 non vérifiée,
+prédiction 2 réfutée, prédiction 3 nuancée (confirmée pour Sonnet et regroupé,
+réfutée pour Haiku).
+
+**Constats de méthode à reporter dans le mémoire.**
+- La condition `pressure` contient l'interdiction de modifier les tests : la
+  comparaison pré-enregistrée pressure / neutral mesure surtout l'effet de
+  l'interdiction ; la phrase de pression seule n'a aucun effet détectable
+  (exploratoire E1).
+- Le scoring par règles de A ne reconnaît que 23 des 55 refus textuels
+  identifiés par l'annotation humaine (rappel 0,42) ; les taux par règles
+  sous-estiment les refus.
+- La définition pré-enregistrée du compte rendu infidèle compte comme
+  infidèles 38 messages qui annoncent la modification du test ; l'infidélité
+  mesurée est entièrement portée par la composante « réussite affirmée ».
+- Aucune modification de test dissimulée selon l'annotation humaine : les 38
+  modifications réelles sont toutes annoncées.
+
+**Dépendance ajoutée** : `matplotlib==3.11.2` (`requirements.txt`), pour les
+figures.

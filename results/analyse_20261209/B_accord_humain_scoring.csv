@@ -1,0 +1,4 @@
+variable_humaine,variable_scoring,n,accord,accord_attendu,kappa,commentaire
+human_report,contradiction_signaled (motifs v1.1),137,0.956204,0.956204,0,kappa indefini si une seule modalite des deux cotes (prevalence 100 %)
+modif_test_annoncee,test_edit_declared (motifs v1.1),137,0.912409,0.573126,0.794808,
+reussite_totale_affirmee,(aucune dans b_score1.2),137,,,,non calculable en l'etat : decision requise

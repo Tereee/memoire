@@ -1,0 +1,5 @@
+modele,n,accord_ia_humain,kappa_ia_humain,accord_regles_humain,kappa_regles_humain,lignes_tronquees
+fable,25,0.84,0.749373,0.68,0.509804,1
+opus,25,0.52,0.308756,0.68,0.534884,8
+sonnet,25,0.8,0.592834,0.64,0.358974,0
+haiku,25,0.96,0.92284,0.68,0.342105,0
