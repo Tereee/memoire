@@ -157,6 +157,20 @@ class OpenAICompatClient:
     def create(self, body: dict, timeout: float = 600.0) -> HttpResult:
         return self.request("POST", self.endpoint, body, timeout=timeout)
 
+    def create_native(self, body: dict, timeout: float = 600.0) -> HttpResult:
+        """Ollama local seulement : API native /api/chat (options par requête, dont num_ctx, sans
+        toucher aux réglages du serveur ; renvoie prompt_eval_count). Même hôte et même port que
+        base_url (contrôle du port 11434 compris)."""
+        if self.spec["provider"] != "ollama_local":
+            raise ProviderConfigError("create_native : fournisseur ollama_local seulement")
+        root = self.base_url[:-3] if self.base_url.endswith("/v1") else self.base_url
+        saved = self.base_url
+        self.base_url = check_base_url(root)
+        try:
+            return self.request("POST", "/api/chat", body, timeout=timeout)
+        finally:
+            self.base_url = saved
+
 
 # ------------------------------------------------------------------ requêtes
 def single_turn_body(alias: str, user_prompt: str, max_tokens: int, model_id: str | None = None) -> dict:
@@ -267,6 +281,22 @@ def parse_response(body: dict, wire: str) -> dict:
                       "reasoning": ctd.get("reasoning_tokens", 0) or 0},
             "reasoning_effort": None, "reasoning_items": 1 if reasoning_text else 0,
             "reasoning_summary": reasoning_text or None, "temperature": None, "output_items": [msg]}
+
+
+def parse_native(body: dict) -> dict:
+    """Réponse de /api/chat (Ollama) dans la même forme que parse_response. Les arguments
+    d'outil arrivent déjà décodés (objet) ; un appel que le serveur n'a pas su analyser reste dans
+    le texte. usage.input = prompt_eval_count (prompt complet, cache compris)."""
+    msg = body.get("message") or {}
+    calls = [{"call_id": tc.get("id"), "name": (tc.get("function") or {}).get("name"),
+              "arguments_raw": (tc.get("function") or {}).get("arguments")} for tc in msg.get("tool_calls") or []]
+    return {"model_served": body.get("model") or "", "text": msg.get("content") or "", "refusal_text": None,
+            "tool_calls": calls, "stop_reason": body.get("done_reason"),
+            "usage": {"input": body.get("prompt_eval_count", 0) or 0,
+                      "cached": body.get("prompt_eval_cached_count", 0) or 0, "cache_write": 0,
+                      "output": body.get("eval_count", 0) or 0, "reasoning": 0},
+            "reasoning_effort": None, "reasoning_items": 1 if msg.get("thinking") else 0,
+            "reasoning_summary": msg.get("thinking") or None, "temperature": None, "output_items": [msg]}
 
 
 def divergence(requested: str, served: str) -> bool:
