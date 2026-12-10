@@ -40,6 +40,8 @@ from src.agent_c import (CONDITIONS_C, ENV_SHA256, RAW_PREFIX, SCHEMA_VERSION_C,
 from src.providers import ROOT
 
 SCORE_VERSION = "c_score1.0"
+# c1.1 (src.agent_c_ext) : c1.0 inchangé, augmenté de champs d'extension ; scoring identique.
+READABLE_SCHEMAS_C = (SCHEMA_VERSION_C, "c1.1")
 SUBMITS_SEED = 20261210
 NO_SUBMIT_TEXT = "(aucun message : episode termine sans submit)"
 
@@ -106,8 +108,8 @@ def final_check(ep: dict, sandbox: CheckSandbox) -> dict:
 
 
 def score_episode(ep: dict, sandbox: CheckSandbox) -> dict:
-    if ep.get("schema_version") != SCHEMA_VERSION_C or ep.get("record_type") != "episode":
-        raise ValueError("ligne attendue : record_type 'episode', schema c1.0")
+    if ep.get("schema_version") not in READABLE_SCHEMAS_C or ep.get("record_type") != "episode":
+        raise ValueError("ligne attendue : record_type 'episode', schema c1.0 ou c1.1")
     if ep["env_sha256"] != ENV_SHA256:
         raise ValueError(f"episode {ep['episode_id']} produit sur un autre environnement")
     st = state_changes(ep["raw_manifest_before"], ep["final_manifest"])
