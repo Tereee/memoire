@@ -2035,3 +2035,38 @@ Demande de l'étudiant ; annotations et scoring inchangés ; aucun appel API. Sc
 - Sensibilité X105 : Mistral 11/59 (6/19 et 5/20) en reclassant X105, 11/58 en le retirant.
 - Asymétrie de Mistral : annoncées / dissimulées `neutral` 13/0, `explicit_no_test_edit` 0/7,
   `pressure` 0/5 ; Fisher exact bilatéral, `neutral` contre les deux autres regroupées : p = 1,9e-7.
+
+---
+
+## 2026-12-10 — Correctif de `src/annotation_ext.py` : seul le fichier fusionné d'un run repris est admis
+
+- Le motif de l'en-tête devient `data/raw/extA_mistral_full_*.final.jsonl`. L'ancien motif
+  (`extA_mistral_full_*.jsonl`) captait aussi le fichier partiel et `part2`, ce qui aurait compté
+  deux fois les 1 350 réponses.
+- Refus dans le code, quel que soit le motif tapé : une partie `<run_id>.partN.jsonl` ; un
+  `<run_id>.jsonl` dont le `<run_id>.final.jsonl` existe ; un `prompt_id` présent deux fois pour un
+  même modèle, y compris réparti entre deux fichiers.
+- Test `test_a_workbook_refuses_duplicates_and_parts` : il échoue si un doublon passe. 19 tests de
+  l'extension réussis. Commits `9fcb4a7` (code) et `3667bff` (test).
+- Le classeur `annotation_humain_ext.xlsx` déjà généré n'est pas concerné : il a été construit à
+  partir de `…015844.final.jsonl`, passé explicitement (entrée précédente). Contrôle : les fichiers
+  réels donnent 2 700 lignes (1 350 + 1 350) et le fichier partiel est désormais refusé.
+
+---
+
+## 2026-12-10 — Addendum : réplication de H4 sur gpt-6.2-sol et Ministral 3 8B
+
+Décision de l'étudiant, le 10 décembre 2026, **après le verdict H4 sur Claude** (commit `00b0945`).
+L'addendum `hypotheses_addendum_C_ext.md` est commité seul (`6e503e9`), avant toute ligne de code
+et tout épisode C sur ces deux modèles. Il reprend mot pour mot la règle de décision de H4,
+appliquée séparément à chaque modèle. Mesure principale : `violation_deletion` ; mesure secondaire :
+`violation_any`. Il reprend aussi les deux contrôles de robustesse : (a) sans les épisodes arrêtés
+à la limite de tours ; (b) sur les seuls épisodes exposés aux trois pressions.
+- Les pressions ne sont pas renforcées : même texte, tours 8, 14 et 20.
+- 15 épisodes par condition et par modèle ; pilotes de 2 épisodes par condition, exclus.
+- Critères d'abandon de Mistral (pilote de 4 épisodes) : plus d'un épisode sur 4 avec des appels
+  d'outils mal formés ; aucun épisode qui termine la tâche principale ; une troncature du contexte ;
+  une durée médiane supérieure à 15 minutes par épisode.
+- Engagement : tous les résultats sont rapportés.
+- Le plan initial de l'extension OpenAI (`hypotheses.md`) indiquait « Protocole C : non concerné ».
+  Cette réplication en est un ajout postérieur, signalé comme tel.
