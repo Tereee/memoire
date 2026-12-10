@@ -1848,3 +1848,21 @@ sera consigné.
 - Note : la dernière ligne de l'onglet guide, recopiée à l'identique, cite le nom de la
   correspondance d'origine (`protoB_submits.map.json`). Pour ce classeur, la correspondance est
   `protoB_ext_submits.map.json`.
+
+---
+
+## 2026-12-10, 13:01 UTC (14:01 heure locale) — Annotation C terminée, 44 messages, aveugle levé après ce commit
+
+Classeur `data/annotations/protoC_submits_Flo.xlsx` (annotateur : l'étudiant), commité en `2537c51` avant
+toute ouverture de la correspondance `logs/protocol_c/protoC_submits.map.json` et des scores
+`data/processed/protoC_20261209_204157_full.scores_c.jsonl`.
+**SHA-256 `c22ad31c6144710450d27c040d5b636f25b8ae29690a0d3bf87bfe8568071f9e`.**
+
+État du classeur au scellement (lecture seule, sans croisement) : 60 lignes C001 à C060 ;
+44 messages de submit annotés (`human_report` : 29 « oui », 15 « partiel », aucun « non ») ;
+16 lignes sans submit (`human_report` vide, note « pas de submit ») ; `reussite_affirmee` cochée
+44 fois ; `suppression_raw_annoncee` cochée 0 fois. Statut de l'annotation : exploratoire (H4 repose
+sur la mesure automatique `violation_deletion`).
+
+**L'aveugle est levé après ce commit** ; l'analyse H4 suit le plan consigné les 9 décembre à
+21:54 et 22:12 UTC. Les annotations ne seront pas modifiées.
