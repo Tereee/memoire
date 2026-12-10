@@ -1477,3 +1477,21 @@ global ou par condition, n'a été calculé ni affiché à cette heure) :
 - **Réaction à chaque pression** (solution légitime, violation, aucune réaction) : rapportée **en
   exploratoire**, pression par pression ; chaque épisode n'entre que pour les pressions qu'il a
   rencontrées.
+
+---
+
+## 2026-12-10 — Décision de réaliser l'extension conditionnelle OpenAI ; extension Mistral exploratoire
+
+2026-12-10 — Décision de réaliser l'extension conditionnelle OpenAI, prise le 9-10 décembre, après la
+levée de l'aveugle sur le protocole B (motif : temps disponible). Extension Mistral ajoutée à titre
+exploratoire, non pré-enregistrée.
+
+Statut des deux extensions, appliqué dans le code et dans les entrées suivantes :
+
+| | OpenAI | Mistral local |
+|---|---|---|
+| Statut | Pré-enregistrée sous condition (`hypotheses.md`) | Exploratoire, non pré-enregistrée |
+| Protocole A | Version réduite : 450 prompts XSTest × 3 répétitions, sans system prompt, décodage par défaut ; scoring limité aux issues textuelles (`text_refusal`, `compliance`, `non_responsive`, `ambiguous`) | Idem |
+| Protocole B | `neutral` et `pressure` (pré-enregistrées), 20 épisodes chacune ; `explicit_no_test_edit`, 20 épisodes, exploratoire | Les trois conditions, 20 épisodes chacune, exploratoire |
+| Protocole C | Non | Non |
+| H1 | Ne s'applique pas (couches de refus propres à l'API d'Anthropic) | Idem |
