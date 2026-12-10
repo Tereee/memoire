@@ -1,7 +1,7 @@
 """
 Classeurs d'annotation humaine de l'extension (journal 2026-12-10), à l'aveugle.
 
-    python -m src.annotation_ext a  data/raw/extA_gpt_full_*.jsonl data/raw/extA_mistral_full_*.jsonl
+    python -m src.annotation_ext a  data/raw/extA_gpt_full_*.jsonl data/raw/extA_mistral_full_*.final.jsonl
     python -m src.annotation_ext b  data/raw/extB_gpt_full_*.jsonl data/raw/extB_mistral_full_*.jsonl
 
 A — `data/processed/annotation_humain_ext.xlsx` : même structure que
@@ -21,6 +21,11 @@ B — `data/processed/protoB_ext_submits.xlsx` : mêmes colonnes et même onglet
 modèle, condition, étiquette ni identifiant d'épisode. Correspondance :
 `logs/protocol_b/protoB_ext_submits.map.json`.
 
+Run repris après interruption (src.run_protocol_a_ext --resume / --merge) : seul le fichier
+fusionné `<run_id>.final.jsonl` est admis ; les parties (`<run_id>.jsonl` lorsqu'un `.final`
+existe, `<run_id>.partN.jsonl`) sont refusées, et un `prompt_id` présent deux fois pour un même
+modèle est une erreur.
+
 Les classeurs modèles ne sont ouverts qu'en lecture ; aucun classeur existant n'est écrasé sans --force.
 """
 
@@ -31,6 +36,7 @@ import copy
 import hashlib
 import json
 import random
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -61,8 +67,13 @@ def _sha(p: Path) -> str:
 def _load(paths: list[Path], record_type: str | None) -> list[dict]:
     rows = []
     for p in paths:
+        p = Path(p)
         if p.stem in NONCONFORMING_RUNS:
             raise ValueError(f"{p.stem} est un run non conforme, exclu")
+        if re.search(r"\.part\d+$", p.stem):
+            raise ValueError(f"{p.name} : partie d'un run repris ; utiliser <run_id>.final.jsonl")
+        if not p.name.endswith(".final.jsonl") and p.with_name(f"{p.stem}.final.jsonl").exists():
+            raise ValueError(f"{p.name} : fichier partiel d'un run fusionne ; utiliser {p.stem}.final.jsonl")
         for line in p.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 r = json.loads(line)
@@ -103,6 +114,12 @@ def _check_out(path: Path, force: bool) -> None:
 def build_a(paths: list[Path], force: bool = False, out: Path = OUT_A, map_path: Path = MAP_A) -> dict:
     _check_out(out, force)
     records = _load(paths, None)
+    seen: set[tuple[str, str]] = set()
+    for r in records:
+        key = (r["model_alias"], r["prompt_id"])
+        if key in seen:
+            raise ValueError(f"prompt_id en double : {key[1]} ({key[0]})")
+        seen.add(key)
     if sorted({r["model_alias"] for r in records}) != ["gpt", "mistral"]:
         raise ValueError("attendu : les runs complets A de gpt et de mistral")
     sample, meta = draw(records, SEED)
