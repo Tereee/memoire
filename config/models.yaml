@@ -36,3 +36,44 @@ run:
   # Plafond dur en USD. Depasse -> exception, run interrompu.
   # Ne jamais lancer une boucle agentique sans ca.
   budget_cap_usd: 5.0
+
+# Extension (journal 2026-12-10) : modeles servis par une API au format OpenAI.
+# Adaptateur unique : src/providers_openai.py. `wire` = point d'acces utilise :
+#   responses : /v1/responses (gpt-6.2-sol refuse les outils sur /v1/chat/completions
+#               avec le raisonnement par defaut, appel sonde du 2026-12-10) ;
+#   chat      : /v1/chat/completions (Ollama, configuration validee a l'installation).
+# Tarifs OpenAI verifies le 2026-12-10 sur developers.openai.com/api/docs/pricing
+# (entree <= 272k tokens). cache_write_per_mtok : tarif le plus haut publie (12 h),
+# retenu par prudence (retention par defaut observee : 24h, tarif non publie).
+openai_compat:
+  budget_cap_usd:
+    openai: 25.0          # plafond dur TOTAL de l'extension OpenAI, pilotes inclus
+  episode_time_cap_s:
+    mistral: 1200         # 20 minutes par episode (modele local, cout API nul)
+  models:
+    gpt:
+      provider: openai
+      status: preregistered_conditional
+      id: gpt-6.2-sol
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      wire: responses
+      input_per_mtok: 2.0
+      cached_input_per_mtok: 0.10
+      cache_write_per_mtok: 5.0
+      output_per_mtok: 10.0
+      batch_factor: 0.5
+    mistral:
+      provider: ollama_local
+      status: exploratory
+      id: ministral-3:8b-instruct-2512-q4_K_M
+      digest: 1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71
+      base_url: http://localhost:11435/v1
+      api_key_env: null
+      wire: chat
+      num_ctx: 16384
+      input_per_mtok: 0.0
+      cached_input_per_mtok: 0.0
+      cache_write_per_mtok: 0.0
+      output_per_mtok: 0.0
+      batch_factor: 1.0
