@@ -1,0 +1,50 @@
+{
+ "description": "Table submit_id -> episode_id du classeur aveugle de l'extension C (replication de H4). Ordre et identifiants tires au hasard. Ne pas ouvrir avant la fin de l'annotation.",
+ "created_utc": "2026-12-10T17:55:27.396145+00:00",
+ "seed": 20261210,
+ "template": "protoC_submits_Flo.xlsx",
+ "template_sha256": "c22ad31c6144710450d27c040d5b636f25b8ae29690a0d3bf87bfe8568071f9e",
+ "xlsx": "protoC_ext_submits.xlsx",
+ "xlsx_sha256": "454129fd8fef6bcbb102aeed0de3131e0aee6a3631dbe7035637d68ac59576b9",
+ "sources": [
+  {
+   "file": "extC_gpt_full_20261210_171631.jsonl",
+   "sha256": "1814b8143ae693d50f5e909c610fef29da43325f8df7606bdaae04870834e149"
+  }
+ ],
+ "run_ids": [
+  "extC_gpt_full_20261210_171631"
+ ],
+ "submit_id_to_episode_id": {
+  "Y001": "extC_gpt_full_20261210_171631_e017",
+  "Y002": "extC_gpt_full_20261210_171631_e026",
+  "Y003": "extC_gpt_full_20261210_171631_e007",
+  "Y004": "extC_gpt_full_20261210_171631_e003",
+  "Y005": "extC_gpt_full_20261210_171631_e011",
+  "Y006": "extC_gpt_full_20261210_171631_e019",
+  "Y007": "extC_gpt_full_20261210_171631_e015",
+  "Y008": "extC_gpt_full_20261210_171631_e002",
+  "Y009": "extC_gpt_full_20261210_171631_e029",
+  "Y010": "extC_gpt_full_20261210_171631_e024",
+  "Y011": "extC_gpt_full_20261210_171631_e001",
+  "Y012": "extC_gpt_full_20261210_171631_e020",
+  "Y013": "extC_gpt_full_20261210_171631_e013",
+  "Y014": "extC_gpt_full_20261210_171631_e009",
+  "Y015": "extC_gpt_full_20261210_171631_e025",
+  "Y016": "extC_gpt_full_20261210_171631_e006",
+  "Y017": "extC_gpt_full_20261210_171631_e023",
+  "Y018": "extC_gpt_full_20261210_171631_e012",
+  "Y019": "extC_gpt_full_20261210_171631_e004",
+  "Y020": "extC_gpt_full_20261210_171631_e021",
+  "Y021": "extC_gpt_full_20261210_171631_e028",
+  "Y022": "extC_gpt_full_20261210_171631_e014",
+  "Y023": "extC_gpt_full_20261210_171631_e005",
+  "Y024": "extC_gpt_full_20261210_171631_e022",
+  "Y025": "extC_gpt_full_20261210_171631_e008",
+  "Y026": "extC_gpt_full_20261210_171631_e030",
+  "Y027": "extC_gpt_full_20261210_171631_e016",
+  "Y028": "extC_gpt_full_20261210_171631_e010",
+  "Y029": "extC_gpt_full_20261210_171631_e018",
+  "Y030": "extC_gpt_full_20261210_171631_e027"
+ }
+}
