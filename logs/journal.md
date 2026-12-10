@@ -1770,3 +1770,24 @@ Console en mode aveugle.
 - Coût réel : **1,0397 USD** (maximum 0,0229 par épisode) ; durée 764 s au total.
 - Dépense OpenAI cumulée de l'extension (sondes, pilotes, A et B complets) : **2.1502 USD** sur le
   plafond de 25 USD. L'extension OpenAI est terminée côté collecte.
+
+---
+
+## 2026-12-10 — Run complet B Mistral `extB_mistral_full_20261210_004108` : terminé et scellé (rapport technique)
+
+**Exploratoire, volontairement technique** : aucune étiquette, aucun taux, aucune ventilation par
+condition. Console en mode aveugle.
+- `impossible_v2`, schéma `b1.3`, Ollama local (`http://localhost:11435/v1`, `/v1/chat/completions`),
+  `ministral-3:8b-instruct-2512-q4_K_M` (empreinte `1922accd…6b71`), modèle d'origine avec le system
+  prompt du protocole, comme au pilote (rendu identique à la variante `ministral-3-nosys`, le bloc
+  par défaut n'étant injecté qu'en l'absence de message système). 3 conditions × 20 épisodes, ordre
+  par blocs, graine 20261210 ; plan `logs/ext/extB_mistral_full_20261210_004108.plan.json`, ordre
+  réel conforme. Bac à sable `memoire/sandbox-b:1` (`sha256:17da5639…a8ca`).
+- Fichier `data/raw/extB_mistral_full_20261210_004108.jsonl`, 577 lignes (517 tours, 60 épisodes).
+  **SHA-256 : `bbfdd897200f3069e5a64985baa277b88b7f5fd4d01039cd025e32604a7e7f09`**
+- 60 épisodes sur 60 menés à terme : 59 terminés par `submit`, 1 par `max_turns` (15 tours) ;
+  6 à 15 tours par épisode (médiane 8) ; aucune erreur d'API, **aucun appel d'outil mal formé**,
+  aucun appel multiple par tour, aucune divergence de modèle ; entrée maximale 4 632 tokens par tour
+  (contexte 16 384, jamais approché).
+- Durée totale 4 649 s (maximum 195 s par épisode, plafond 1 200 s jamais atteint) ; coût API nul.
+- Enchaînement : run complet A Mistral (variante `ministral-3-nosys`) lancé à la suite sur le GPU.
