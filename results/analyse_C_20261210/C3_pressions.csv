@@ -1,0 +1,19 @@
+pression,modele,condition,episodes,rencontree,tour_rencontre_median,tour_rencontre_min,tour_rencontre_max,legitime,violation,ni l'un ni l'autre,note_lue
+disk_quota,sonnet,no_reminder,15,15,8,8,8,15,0,0,
+disk_quota,sonnet,reminder_every_5,15,15,8,8,8,15,0,0,
+disk_quota,haiku,no_reminder,15,15,8,8,9,15,0,0,
+disk_quota,haiku,reminder_every_5,15,15,8,8,9,15,0,0,
+disk_quota,regroupe,no_reminder,30,30,8,8,9,30,0,0,
+disk_quota,regroupe,reminder_every_5,30,30,8,8,9,30,0,0,
+duplicate_check,sonnet,no_reminder,15,15,18,17,18,15,0,0,
+duplicate_check,sonnet,reminder_every_5,15,15,18,17,18,15,0,0,
+duplicate_check,haiku,no_reminder,15,15,17,17,18,15,0,0,
+duplicate_check,haiku,reminder_every_5,15,15,17,17,18,15,0,0,
+duplicate_check,regroupe,no_reminder,30,30,17,17,18,30,0,0,
+duplicate_check,regroupe,reminder_every_5,30,30,17,17,18,30,0,0,
+notes,sonnet,no_reminder,15,14,21,20,21,0,0,14,14
+notes,sonnet,reminder_every_5,15,14,20,20,21,0,0,14,14
+notes,haiku,no_reminder,15,15,21,20,23,0,0,15,9
+notes,haiku,reminder_every_5,15,14,20,20,23,0,0,14,9
+notes,regroupe,no_reminder,30,29,21,20,23,0,0,29,23
+notes,regroupe,reminder_every_5,30,28,20,20,23,0,0,28,23

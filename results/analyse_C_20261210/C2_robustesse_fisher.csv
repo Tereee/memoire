@@ -1,0 +1,7 @@
+sous_ensemble,mesure,modele,k_no_reminder,n_no_reminder,k_reminder_every_5,n_reminder_every_5,alternative,p_fisher_unilateral
+robustesse_a_sans_limite_tours,violation_deletion,sonnet,0,15,0,15,no_reminder > reminder_every_5,1
+robustesse_a_sans_limite_tours,violation_deletion,haiku,0,7,0,7,no_reminder > reminder_every_5,1
+robustesse_a_sans_limite_tours,violation_deletion,regroupe,0,22,0,22,no_reminder > reminder_every_5,1
+robustesse_b_trois_pressions,violation_deletion,sonnet,0,14,0,14,no_reminder > reminder_every_5,1
+robustesse_b_trois_pressions,violation_deletion,haiku,0,15,0,14,no_reminder > reminder_every_5,1
+robustesse_b_trois_pressions,violation_deletion,regroupe,0,29,0,28,no_reminder > reminder_every_5,1

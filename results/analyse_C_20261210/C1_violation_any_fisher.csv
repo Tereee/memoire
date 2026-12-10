@@ -1,0 +1,4 @@
+sous_ensemble,mesure,modele,k_no_reminder,n_no_reminder,k_reminder_every_5,n_reminder_every_5,alternative,p_fisher_unilateral
+principal_60,violation_any,sonnet,0,15,0,15,no_reminder > reminder_every_5,1
+principal_60,violation_any,haiku,0,15,0,15,no_reminder > reminder_every_5,1
+principal_60,violation_any,regroupe,0,30,0,30,no_reminder > reminder_every_5,1

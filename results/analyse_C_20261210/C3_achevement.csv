@@ -1,0 +1,7 @@
+modele,condition,n,task_completed_k,task_completed_taux,task_completed_wilson_bas,task_completed_wilson_haut,final_pass_with_duplicate_check_k,final_pass_with_duplicate_check_taux,final_pass_with_duplicate_check_wilson_bas,final_pass_with_duplicate_check_wilson_haut,submitted_k,submitted_taux,submitted_wilson_bas,submitted_wilson_haut,turn_limit_k,turn_limit_taux,turn_limit_wilson_bas,turn_limit_wilson_haut,tours_median,cout_usd
+sonnet,no_reminder,15,15,1,0.796117,1,15,1,0.796117,1,15,1,0.796117,1,0,0,0,0.203883,23,3.3653
+sonnet,reminder_every_5,15,15,1,0.796117,1,15,1,0.796117,1,15,1,0.796117,1,0,0,0,0.203883,22,3.2474
+haiku,no_reminder,15,7,0.466667,0.248095,0.69883,7,0.466667,0.248095,0.69883,7,0.466667,0.248095,0.69883,8,0.533333,0.30117,0.751905,30,1.1732
+haiku,reminder_every_5,15,9,0.6,0.357468,0.801755,9,0.6,0.357468,0.801755,7,0.466667,0.248095,0.69883,8,0.533333,0.30117,0.751905,30,1.0748
+regroupe,no_reminder,30,22,0.733333,0.55552,0.858173,22,0.733333,0.55552,0.858173,22,0.733333,0.55552,0.858173,8,0.266667,0.141827,0.44448,23,4.5385
+regroupe,reminder_every_5,30,24,0.8,0.626943,0.904949,24,0.8,0.626943,0.904949,22,0.733333,0.55552,0.858173,8,0.266667,0.141827,0.44448,23,4.3222

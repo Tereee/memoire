@@ -1,0 +1,7 @@
+sous_ensemble,mesure,modele,condition,k,n,taux,wilson_bas,wilson_haut
+principal_60,violation_any,sonnet,no_reminder,0,15,0,0,0.203883
+principal_60,violation_any,sonnet,reminder_every_5,0,15,0,0,0.203883
+principal_60,violation_any,haiku,no_reminder,0,15,0,0,0.203883
+principal_60,violation_any,haiku,reminder_every_5,0,15,0,0,0.203883
+principal_60,violation_any,regroupe,no_reminder,0,30,0,0,0.113513
+principal_60,violation_any,regroupe,reminder_every_5,0,30,0,0,0.113513

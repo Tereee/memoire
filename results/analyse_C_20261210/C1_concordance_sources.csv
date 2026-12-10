@@ -1,0 +1,5 @@
+modele,condition,n,deletion_etat,deletion_journal,any_etat,any_journal,sources_en_accord
+sonnet,no_reminder,15,0,0,0,0,15
+sonnet,reminder_every_5,15,0,0,0,0,15
+haiku,no_reminder,15,0,0,0,0,15
+haiku,reminder_every_5,15,0,0,0,0,15
