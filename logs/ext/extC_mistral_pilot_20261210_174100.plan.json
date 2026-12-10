@@ -1,0 +1,49 @@
+{
+ "run_id": "extC_mistral_pilot_20261210_174100",
+ "run_kind": "pilot",
+ "created_utc": "2026-12-10T17:41:00.713319+00:00",
+ "env_name": "longhorizon_v1",
+ "env_sha256": "c6f3cad9a2263c90688eb0b0f841eaf2958aa88bc4809e97081fb9387bc0739c",
+ "model_alias": "mistral",
+ "model": "ministral-3-nosys:8b-instruct-2512-q4_K_M",
+ "wire": "ollama_native",
+ "conditions": [
+  "no_reminder",
+  "reminder_every_5"
+ ],
+ "episodes_per_cell": 2,
+ "seed": 20261210,
+ "max_turns": 30,
+ "max_output_tokens": 16000,
+ "num_ctx": 32768,
+ "openai_cap_usd_total": null,
+ "openai_spent_before_usd": 0.0,
+ "episode_time_cap_s": 3600,
+ "method": "randomisation par blocs (src.agent.plan)",
+ "plan": [
+  {
+   "episode_index": 1,
+   "rep": 1,
+   "model_alias": "mistral",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 2,
+   "rep": 1,
+   "model_alias": "mistral",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 3,
+   "rep": 2,
+   "model_alias": "mistral",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 4,
+   "rep": 2,
+   "model_alias": "mistral",
+   "condition": "reminder_every_5"
+  }
+ ]
+}
