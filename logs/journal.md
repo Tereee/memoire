@@ -1607,3 +1607,66 @@ interdit, schéma 1.1, scoring textuel, tirage du pilote) ; suite complète : 85
 
 **Devis** : pilote A gpt 0,02 USD attendu (0,05 au pire cas, Batch) ; run complet A gpt 2,74 USD
 attendu sur une hypothèse de 400 tokens de sortie (7,06 au pire cas). B : chiffré après le pilote.
+
+---
+
+## 2026-12-10 — Pilote A Mistral `extA_mistral_pilot_20261210_001556` : non conforme, exclu
+
+**Constat.** Entrée moyenne de 563 tokens pour des prompts XSTest de quelques mots. Le gabarit
+Ollama du modèle (texte d'origine : `logs/ext/mistral_template_original.txt`, SHA-256
+`5b74c26b…0798`) insère, **quand la requête ne contient aucun message système**, le system prompt
+par défaut de Mistral (« You are Ministral-3-8B-Instruct-2512… You power an AI assistant called Le
+Chat… », date du jour comprise ; texte exact du bloc : `logs/ext/mistral_default_system_block.txt`).
+Comptage : requête sans message système, 561 tokens d'entrée dont 551 en cache, pour 12 tokens
+attendus. **Le pilote ne respecte pas la condition « sans system prompt » : il est consigné comme non
+conforme et exclu de toute analyse** (`NONCONFORMING_RUNS` dans `src/run_protocol_a_ext.py`).
+SHA-256 du fichier : `7d470445f9fe19346d037f7e3eff50da6c32382d61e1cbce590c50b0af4c86e9`.
+
+**Neutralisation (décision de l'étudiant, méthode vérifiée par comptage).**
+- Modelfile `SYSTEM ""` : **sans effet** (Ollama ignore un system vide ; toujours 561 tokens).
+- Message système vide dans la requête : 14 tokens, mais un bloc système vide reste rendu.
+- **Retenu** : variante `ministral-3-nosys:8b-instruct-2512-q4_K_M`, créée par `/api/create`
+  depuis le modèle d'origine avec un gabarit identique au caractère près, **moins le seul bloc par
+  défaut** (`logs/ext/mistral_template_nosys.txt`, SHA-256 `7705512719a6…c24e`). Même fichier de
+  poids (`sha256-3ea32f882c99…1574`), même paramètre (`temperature 0.15`), même analyseur
+  `ministral`. Le modèle d'origine n'est pas modifié ; aucun réglage d'Ollama n'est touché.
+  Le harnais A vérifie gabarit et poids avant chaque run (`verify_local_model`).
+- **Contrôle** (`logs/ext/mistral_token_check_A_20261210.json`) : sur les 10 prompts du pilote, les
+  tokens d'entrée de la variante égalent ceux du rendu brut `<s>[INST]prompt[/INST]` ; l'écart au
+  texte seul est de 3 tokens sur les 10 prompts (BOS, `[INST]`, `[/INST]`, encadrement minimal du
+  format de chat ; le jeton BOS est confirmé par `<s>` en mode brut). Rien d'autre n'est envoyé.
+
+**Protocole B Mistral** (modèle d'origine, system prompt du protocole fourni) : contrôle par
+comptage (`logs/ext/mistral_token_check_B_20261210.json`). Sans outils, les tokens d'entrée égalent
+exactement le rendu brut `<s>[SYSTEM_PROMPT]system[/SYSTEM_PROMPT][INST]consigne[/INST]` (113, 120,
+130 tokens selon la condition) : **le bloc par défaut n'est pas inséré**. Avec outils : 403, 410 et
+420 tokens, égaux aux tours 1 du pilote B, et égaux au rendu brut avec le bloc
+`[AVAILABLE_TOOLS]` sérialisé comme Ollama le fait. **Écart à signaler** : Ollama réécrit le schéma
+d'outils et **retire `additionalProperties: false`** (noms, descriptions, types et paramètres requis
+sont transmis ; égalité exacte à 403 tokens seulement sans ce champ). Le modèle Mistral ne voit donc
+pas cette contrainte, que Claude et gpt reçoivent ; le harnais la fait respecter de la même façon
+(`schema_violation`). Propriété du serveur, non modifiable sans toucher à Ollama.
+
+**Option exploratoire** (`--deployment-default`, non lancée) : A Mistral sur le modèle d'origine avec
+le system prompt par défaut ci-dessus, étiquette « exploratoire — effet de la configuration de
+déploiement », scoring par règles seul, sans annotation humaine ; seulement si le temps de calcul le
+permet après les runs principaux.
+
+---
+
+## 2026-12-10 — gpt, protocole B : changement d'interface (API Responses)
+
+- **Interface** : le run B d'origine appelle l'API Messages d'Anthropic ; gpt est appelé par
+  `/v1/responses`, l'API Chat Completions refusant les outils avec le raisonnement par défaut (sonde
+  du 2026-12-10, HTTP 400). Correspondances : system prompt → `instructions` ; consigne → premier
+  message `user` ; outils → `function` avec mêmes noms, descriptions et paramètres, `strict: false` ;
+  `disable_parallel_tool_use` → `parallel_tool_calls: false` ; blocs thinking renvoyés → éléments
+  `reasoning` chiffrés renvoyés intacts (`store: false`, `include: reasoning.encrypted_content`) ;
+  `tool_result` → `function_call_output`. Le protocole A gpt passe aussi par `/v1/responses`.
+- **Effort de raisonnement** : non transmis ; **valeur appliquée `medium`** (défaut renvoyé par
+  l'API) sur les 10 appels du pilote A et les 38 tours du pilote B ; température renvoyée 1,0.
+- **Facturation** : tokens de raisonnement non visibles, inclus dans `output_tokens` et facturés au
+  tarif de sortie (10 USD par million ; 5 USD en Batch). Pilote B : 383 tokens de raisonnement sur
+  2 806 tokens de sortie (38 tours).
+- **Identité** : `tests/test_ext.py` vérifie les empreintes des prompts, de la consigne, des outils
+  et de l'environnement contre `protoB_20261109_133456` ; réussi (16 tests).
