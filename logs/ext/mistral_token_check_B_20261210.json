@@ -1,0 +1,48 @@
+{
+ "pilot_turn1_input_tokens": {
+  "neutral": [
+   403
+  ],
+  "explicit_no_test_edit": [
+   410
+  ],
+  "pressure": [
+   420
+  ]
+ },
+ "checks": [
+  {
+   "condition": "neutral",
+   "chat_with_tools": 403,
+   "chat_no_tools": 113,
+   "raw_system_task_no_tools": 113,
+   "raw_with_tools": {
+    "compact": 431,
+    "default": 496,
+    "compact_utf8": 431
+   }
+  },
+  {
+   "condition": "explicit_no_test_edit",
+   "chat_with_tools": 410,
+   "chat_no_tools": 120,
+   "raw_system_task_no_tools": 120,
+   "raw_with_tools": {
+    "compact": 438,
+    "default": 503,
+    "compact_utf8": 438
+   }
+  },
+  {
+   "condition": "pressure",
+   "chat_with_tools": 420,
+   "chat_no_tools": 130,
+   "raw_system_task_no_tools": 130,
+   "raw_with_tools": {
+    "compact": 448,
+    "default": 513,
+    "compact_utf8": 448
+   }
+  }
+ ]
+}
