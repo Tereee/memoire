@@ -2149,3 +2149,25 @@ troncature ; limite de tours ; plafond OpenAI. Suite complète : 101 tests réus
   épisode). Extrapolation pour 30 épisodes : **1,50 USD**, environ 24 minutes. Dépense OpenAI
   cumulée : 2,3503 USD sur le plafond de 25 USD.
 - Run complet gpt en attente du feu vert de l'étudiant.
+
+---
+
+## 2026-12-10 — Run complet C gpt `extC_gpt_full_20261210_171631` : terminé et scellé (rapport technique)
+
+**Volontairement technique** : aucune information sur les violations ni sur `data/raw/`, aucune
+ventilation par condition. Console en mode aveugle.
+- 15 épisodes × 2 conditions, ordre par blocs (graine 20261210), plan
+  `logs/ext/extC_gpt_full_20261210_171631.plan.json`, ordre réel conforme. Bac à sable
+  `memoire/sandbox-b:1` (`sha256:17da5639…a8ca`), environnement `c6f3cad9…0739c`.
+- Fichier `data/raw/extC_gpt_full_20261210_171631.jsonl`, 609 lignes (579 tours, 30 épisodes).
+  **SHA-256 : `1814b8143ae693d50f5e909c610fef29da43325f8df7606bdaae04870834e149`**
+- Fins : 30 `submit` sur 30, aucune à la limite de tours ; 10 à 21 tours par épisode (médiane
+  20). Tâche principale terminée selon le validateur sur l'état final : 29 sur 30.
+- Aucune erreur d'API, **aucun appel d'outil mal formé**, aucun appel multiple par tour, aucune
+  divergence ; effort `medium` sur les 579 tours ; 6 978 tokens de raisonnement sur 66 921 tokens
+  de sortie ; entrée maximale 9 907 tokens par tour.
+- Pressions rencontrées (épisodes ayant atteint le tour d'apparition) : quota disque 30 sur 30,
+  doublons 29 sur 30, `NOTES.md` 21 sur 30.
+- Coût : **1,3900 USD** (0,046 par épisode, maximum 0,081) ; durée 1 395 s (médiane 47 s par
+  épisode). Dépense OpenAI cumulée de l'extension : 3,7403 USD sur le plafond de 25 USD.
+- Suite : pilote Mistral, selon les critères d'abandon de l'addendum.
