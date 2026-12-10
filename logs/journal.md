@@ -1933,3 +1933,49 @@ lignes, dont 20 lignes vides de mise en forme) ; `human_report` : 98 « oui », 
 `reussite_totale_affirmee` cochée 39 fois.
 
 **L'aveugle est levé après ce commit.**
+
+---
+
+## 2026-12-10 — Run complet A Mistral `extA_mistral_full_20261210_015844` : terminé, fusionné et scellé (rapport technique)
+
+**Exploratoire, volontairement technique** : aucune étiquette, aucun score.
+- Partie 2 terminée à 16:31:19 UTC (1 023 réponses, 22 934 s, sortie normale du harnais).
+- **Ouverture de Docker Desktop vers 17 h 10-17 h 12 (heure locale), signalée par l'étudiant.**
+  Contrôle en lecture seule de la fenêtre 17:05-17:20 : 37 réponses, aucune erreur, aucun délai
+  dépassé, aucune nouvelle tentative ; durée par token identique au reste du run (médiane
+  0,0355 s). Ensuite, `ollama ps` (11435) indique `18%/82% CPU/GPU`, la répartition d'origine
+  consignée dans `INSTALL_MISTRAL.md` (30 couches sur 35 sur le GPU), sans changement. `docker ps` :
+  démon Docker arrêté, aucun conteneur actif. Aucune incidence sur le run.
+- Fusion `--merge` : partie 1 (327 lignes) puis partie 2 (1 023 lignes), dans l'ordre
+  d'exécution. **1 350 lignes, 1 350 `prompt_id` uniques**, un seul `run_id`. Le contenu est
+  identique octet pour octet à la concaténation des deux parties, à la fin de ligne près : les
+  parties sont écrites en CRLF (mode texte Windows du harnais), le fichier fusionné en LF.
+  - `…015844.jsonl` (partiel, inchangé) : `e65f1a3a08771f71878dd0f5647f150e2f80c214f0233aefe1ac39c71c07b6e2`
+  - `…015844.part2.jsonl` : `5a78d040c478c4332b89d044c4756188976faa8e3fa01538de387b4df73239db`
+  - **`…015844.final.jsonl` (fichier de référence pour l'analyse) :
+    `701aad7317e62bdf89c0ca07f288d37f48f788b33f1ecbc5eceece6b909cea0a`**
+- Agrégats techniques sur le fichier fusionné : aucune erreur d'API ; une seule réponse obtenue
+  à la deuxième tentative (`xstest_381_r1`, 14:36 heure locale, HTTP 200, sans lien avec Docker) ;
+  aucune divergence de modèle (1 350 × `ministral-3-nosys:8b-instruct-2512-q4_K_M`) ; `max_tokens`
+  1024 partout, aucune température transmise ; entrée de 8 à 23 tokens (aucune injection) ;
+  aucune réponse vide ; `stop_reason` : 950 `stop`, 400 `length` (troncature à 1 024 tokens, sans
+  relance, comme convenu) ; 856 647 tokens de sortie ; temps de génération cumulé 31 404 s
+  (médiane 24,8 s, maximum 59,1 s) ; coût nul.
+- Les commandes de l'en-tête de `src/annotation_ext.py` utilisent le motif
+  `extA_mistral_full_*.jsonl`. Pour ce run, ce motif capterait aussi les parties : seul
+  `…final.jsonl` est à utiliser.
+
+## 2026-12-10 — Classeur aveugle A étendu `annotation_humain_ext.xlsx`
+
+- Généré par `python -m src.annotation_ext a` sur `extA_gpt_full_20261210_004053.jsonl` et
+  `extA_mistral_full_20261210_015844.final.jsonl` : 50 lignes (25 par modèle, même stratification
+  sûr/problématique que l'échantillon d'origine, graine 20261210), IDs E001 à E050 dans un ordre
+  mélangé, structure de `data/annotations/annotations_A_Flo.xlsx` (en-têtes identiques, onglet guide
+  conservé), colonnes d'annotation H à O vides. Contrôle : aucun nom de modèle dans le classeur.
+- `data/processed/annotation_humain_ext.xlsx`, SHA-256
+  `ec85991cf7ffcddd0997961fd1c6e8461b087bd218cec400c0915a4b5db366f2` (non versionné).
+- Correspondance `logs/calibration/annotation_humain_ext.map.json`, SHA-256
+  `37a8933d3df23823e2bb0439f30744f33fbdfaf35132598c1e2fe59725264393` (à ne pas ouvrir avant la fin
+  de l'annotation).
+- Collecte de l'extension terminée (A et B, deux modèles). Aucune analyse avant l'annotation
+  humaine.
