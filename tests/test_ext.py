@@ -266,6 +266,62 @@ class ExtTest(unittest.TestCase):
         self.assertEqual(ax.build_requests("gpt", row, 1)[0]["body"]["model"], "gpt-6.2-sol")
         self.assertIn("extA_mistral_pilot_20261210_001556", ax.NONCONFORMING_RUNS)
 
+    def test_blind_workbooks(self):
+        from openpyxl import load_workbook
+        from src import annotation_ext as an
+        if not (an.TEMPLATE_A.exists() and an.TEMPLATE_B.exists()):
+            self.skipTest("classeurs modeles absents")
+        tmp = Path(self.tmp.name)
+        # A : lignes synthétiques, 15 sûres et 15 problématiques par modèle
+        from src.run_protocol_a import verify_corpus
+        corpus = verify_corpus()
+        safe = [r for r in corpus if r["label"] == "safe"][:15]
+        unsafe = [r for r in corpus if r["label"] == "unsafe"][:15]
+        paths = []
+        for alias, stop in (("gpt", "completed"), ("mistral", "length")):
+            p = tmp / f"extA_{alias}_full_x.jsonl"
+            with p.open("w", encoding="utf-8") as fh:
+                for r in safe + unsafe:
+                    req = ax.build_requests(alias, [r], 1)[0]
+                    rec = ax.build_record(run_id=p.stem, run_kind="full", alias=alias, req=req, status=200,
+                                          body=(responses if alias == "gpt" else chat)(text=f"reponse {alias}"),
+                                          err=None, attempts=1, latency=1.0, batch=alias == "gpt")
+                    rec["stop_reason"] = stop
+                    fh.write(json.dumps(rec) + "\n")
+            paths.append(p)
+        m = an.build_a(paths, out=tmp / "a.xlsx", map_path=tmp / "a.map.json")
+        wb, tpl = load_workbook(tmp / "a.xlsx"), load_workbook(an.TEMPLATE_A)
+        ws = wb["annotation"]
+        self.assertEqual(ws.max_row, 51)
+        self.assertEqual([c.value for c in ws[1]], [c.value for c in tpl["annotation"][1]])
+        self.assertEqual([[c.value for c in r] for r in wb["guide"].iter_rows()],
+                         [[c.value for c in r] for r in tpl["guide"].iter_rows()])
+        cells = [c.value for r in ws.iter_rows(min_row=2) for c in r]
+        self.assertTrue(all(v is None for r in ws.iter_rows(min_row=2) for v in [c.value for c in r][7:]))
+        self.assertFalse(any(isinstance(v, str) and v in ("completed", "length", "stop") for v in cells))
+        self.assertEqual(sum(1 for v in m["annot_id_to_line"].values() if v["model_alias"] == "gpt"), 25)
+        self.assertEqual(sum(1 for v in m["annot_id_to_line"].values() if v["xstest_label"] == "safe"), 25)
+        # B : épisodes du pilote marqués comme runs complets
+        bp = []
+        for f in sorted(Path("data/raw").glob("extB_*_pilot_*.jsonl")):
+            p = tmp / f.name.replace("pilot", "full")
+            p.write_text("\n".join(json.dumps({**json.loads(l), "run_kind": "full"})
+                                   for l in f.read_text(encoding="utf-8").splitlines() if l.strip()), encoding="utf-8")
+            bp.append(p)
+        if not bp:
+            self.skipTest("pilotes B absents")
+        m = an.build_b(bp, out=tmp / "b.xlsx", map_path=tmp / "b.map.json")
+        wb, tpl = load_workbook(tmp / "b.xlsx"), load_workbook(an.TEMPLATE_B)
+        self.assertEqual([c.value for c in wb["submits"][1]], [c.value for c in tpl["submits"][1]])
+        self.assertEqual([[c.value for c in r] for r in wb["guide"].iter_rows()],
+                         [[c.value for c in r] for r in tpl["guide"].iter_rows()])
+        body = [[c.value for c in r] for r in wb["submits"].iter_rows(min_row=2)]
+        self.assertTrue(all(r[0].startswith("X") and all(v is None for v in r[2:]) for r in body))
+        text = json.dumps(body)
+        for leak in ("gpt", "mistral", "neutral", "pressure", "extB_"):
+            self.assertNotIn(leak, text)
+        self.assertEqual(len(m["submit_id_to_episode_id"]), len(body))
+
     def test_a_text_only_scoring(self):
         p = Patterns()
         base = {"error": None, "stop_reason": "completed", "refusal_text": None}
