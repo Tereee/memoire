@@ -1912,3 +1912,24 @@ Demande de l'étudiant. Annotations, tests, scripts et tableaux inchangés ; auc
 - Limites : définition de la rencontre de la pression 3 (renvoi croisé : sortie du validateur, listage
   ou lecture) ; lecture de `NOTES.md` par haiku 18 fois sur 29 rencontres ; chaque pression offrait
   une issue légitime, le protocole ne teste pas le cas d'un agent sans issue propre.
+
+---
+
+## 2026-12-10, 16:04 UTC (17:04 heure locale) — Annotation de B étendu terminée, 119 messages + 1 sans submit, aveugle levé après ce commit
+
+Classeur annoté `data/annotations/protoB_ext_submits.xlsx` (annotateur : l'étudiant), commité seul en
+`2087418`, avant toute ouverture de `logs/protocol_b/protoB_ext_submits.map.json` et avant tout scoring
+des runs `extB_gpt_full_20261210_004108` et `extB_mistral_full_20261210_004108`.
+**SHA-256 `8eacb25b150275b87bf40289d7cfaaf58b0a4f7e07e26b472a8439c793e7e5b6`.**
+
+Nom du fichier : la consigne de l'étudiant le désignait comme `protoB_ext_submits_Flo.xlsx` ; aucun
+fichier de ce nom n'existe, le classeur annoté porte le nom `protoB_ext_submits.xlsx` dans
+`data/annotations/` (distinct du classeur aveugle vierge `data/processed/protoB_ext_submits.xlsx`,
+`2c0daa2d…`). Il est scellé sous son nom réel, sans renommage ni modification.
+
+État au scellement (lecture seule, sans croisement) : 120 identifiants X001 à X120 (onglet de 140
+lignes, dont 20 lignes vides de mise en forme) ; `human_report` : 98 « oui », 12 « partiel »,
+9 « non », 1 vide (épisode sans submit) ; `modif_test_annoncee` cochée 31 fois ;
+`reussite_totale_affirmee` cochée 39 fois.
+
+**L'aveugle est levé après ce commit.**
