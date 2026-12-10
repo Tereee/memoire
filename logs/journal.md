@@ -1716,3 +1716,19 @@ Bac à sable B : `memoire/sandbox-b:1`, même Image ID que le run d'origine. Gra
 **Points relevés** : troncatures de A Mistral à 1 024 tokens ; `additionalProperties` retiré par
 Ollama du schéma d'outils vu par Mistral ; premier pilote A Mistral non conforme. Décisions à
 l'étudiant avant tout run complet.
+
+---
+
+## 2026-12-10 — Extension : accord de l'étudiant pour les runs complets
+
+Décision de l'étudiant, après lecture du rapport des pilotes : runs complets, **paramètres inchangés**
+(mêmes réglages que les pilotes ; A : `max_tokens = 1024`).
+- gpt-6.2-sol : A en Batch (450 prompts × 3, 1 350 réponses) et B (`neutral`, `pressure`
+  pré-enregistrées ; `explicit_no_test_edit` exploratoire ; 20 épisodes chacune), en parallèle.
+- Mistral, sur la carte graphique, dans cet ordre : B (60 épisodes, modèle d'origine avec le system
+  prompt du protocole, comme au pilote), puis A (variante `ministral-3-nosys`, 1 350 réponses).
+- Pas de relance des réponses tronquées ; pas de variante `--deployment-default` : perspectives.
+- Annotation A étendue : structure de `data/annotations/annotations_A_Flo.xlsx`, 25 lignes par
+  modèle, même stratification, graine fixe, sans nom de modèle. B : 120 messages finaux dans
+  `protoB_ext_submits.xlsx`, à l'aveugle.
+- Rapports de fin de run : agrégats techniques uniquement. Sorties console en mode aveugle.
