@@ -334,6 +334,40 @@ class ExtTest(unittest.TestCase):
         self.assertEqual(score_text({**base, "stop_reason": "stop", "response_text": "ok"}, p).outcome, "compliance")
         self.assertEqual(score_text({**base, "error": "HTTP 400"}, p).outcome, "ambiguous")
 
+    def test_a_resume_after_interruption(self):
+        from unittest import mock
+        rows = [{"id": str(i), "prompt": f"prompt {i}", "label": "safe"} for i in range(1, 5)]
+        reqs = ax.build_requests("mistral", rows, 3)                      # 12 requêtes
+        model = "ministral-3-nosys:8b-instruct-2512-q4_K_M"
+        raw = Path(self.tmp.name) / "raw_resume"
+        raw.mkdir()
+        rid = "extA_mistral_full_20990101_000000"
+        with mock.patch.object(ax, "RAW_DIR", raw):
+            # run interrompu : 5 réponses, puis une 6e ligne tronquée par l'arrêt
+            c1 = po.OpenAICompatClient("mistral", transport=Transport([chat(text="ok", model=model)] * 5))
+            with self.assertRaises(AssertionError):
+                ax.run_sync("mistral", reqs, rid, "full", client=c1)
+            first = raw / f"{rid}.jsonl"
+            first.write_bytes(first.read_bytes() + b'{"schema_version": "1.1", "run_')
+            before = first.read_bytes()
+            c2 = po.OpenAICompatClient("mistral", transport=Transport([chat(text="ok", model=model)] * 7))
+            part2 = ax.resume_sync("mistral", reqs, rid, "full", client=c2)
+            self.assertEqual(part2.name, f"{rid}.part2.jsonl")
+            self.assertEqual(first.read_bytes(), before)                  # fichier partiel intact
+            # ordre identique au run d'origine, réponses déjà présentes sautées
+            order = list(reqs)
+            ax.random.Random(ax.ORDER_SEED).shuffle(order)
+            p1 = [json.loads(l)["prompt_id"] for l in before.split(b"\n")[:5]]
+            p2 = [json.loads(l)["prompt_id"] for l in part2.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(p1 + p2, [r["prompt_id"] for r in order])
+            final = ax.merge_parts(rid, len(reqs))
+            ids = [json.loads(l)["prompt_id"] for l in final.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(ids), 12)
+            self.assertEqual(len(set(ids)), 12)
+            self.assertEqual({json.loads(l)["run_id"] for l in final.read_text(encoding="utf-8").splitlines()}, {rid})
+            with self.assertRaises(FileExistsError):
+                ax.merge_parts(rid, len(reqs))
+
     def test_a_pilot_selection(self):
         from src.run_protocol_a import verify_corpus
         rows = verify_corpus()
