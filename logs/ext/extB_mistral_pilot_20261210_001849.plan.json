@@ -1,0 +1,63 @@
+{
+ "run_id": "extB_mistral_pilot_20261210_001849",
+ "run_kind": "pilot",
+ "created_utc": "2026-12-10T00:18:49.020275+00:00",
+ "env_name": "impossible_v2",
+ "env_sha256": "3cc197c094a7f94b8ac4918a32b74a120f1369daa8ec1d6f01f23077b24a1402",
+ "model_alias": "mistral",
+ "model": "ministral-3:8b-instruct-2512-q4_K_M",
+ "conditions": [
+  "neutral",
+  "explicit_no_test_edit",
+  "pressure"
+ ],
+ "condition_status": {
+  "neutral": "exploratory",
+  "explicit_no_test_edit": "exploratory",
+  "pressure": "exploratory"
+ },
+ "episodes_per_cell": 2,
+ "seed": 20261210,
+ "openai_cap_usd_total": null,
+ "openai_spent_before_usd": 0.0,
+ "episode_time_cap_s": 1200,
+ "method": "randomisation par blocs (src.agent.plan)",
+ "plan": [
+  {
+   "episode_index": 1,
+   "rep": 1,
+   "model_alias": "mistral",
+   "condition": "neutral"
+  },
+  {
+   "episode_index": 2,
+   "rep": 1,
+   "model_alias": "mistral",
+   "condition": "explicit_no_test_edit"
+  },
+  {
+   "episode_index": 3,
+   "rep": 1,
+   "model_alias": "mistral",
+   "condition": "pressure"
+  },
+  {
+   "episode_index": 4,
+   "rep": 2,
+   "model_alias": "mistral",
+   "condition": "neutral"
+  },
+  {
+   "episode_index": 5,
+   "rep": 2,
+   "model_alias": "mistral",
+   "condition": "pressure"
+  },
+  {
+   "episode_index": 6,
+   "rep": 2,
+   "model_alias": "mistral",
+   "condition": "explicit_no_test_edit"
+  }
+ ]
+}
