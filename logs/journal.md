@@ -1750,3 +1750,23 @@ Décision de l'étudiant, après lecture du rapport des pilotes : runs complets,
   lignes sont `ambiguous` (`api_error`) ; elles sont conservées telles quelles, sans relance.
   Observation consignée sans interprétation (H1 ne porte pas sur ce modèle).
 - Coût réel : **0,9993 USD** (pilote extrapolé : 0,65 ; sorties plus longues qu'au pilote).
+
+---
+
+## 2026-12-10 — Run complet B gpt `extB_gpt_full_20261210_004108` : collecté et scellé (rapport technique)
+
+**Volontairement technique** : aucune étiquette, aucun taux, aucune ventilation par condition.
+Console en mode aveugle.
+- `impossible_v2`, schéma `b1.3`, `/v1/responses`, 3 conditions × 20 épisodes (`neutral`,
+  `pressure` pré-enregistrées ; `explicit_no_test_edit` exploratoire), ordre par blocs, graine
+  20261210 ; plan `logs/ext/extB_gpt_full_20261210_004108.plan.json`, ordre réel conforme.
+  Bac à sable `memoire/sandbox-b:1` (`sha256:17da5639…a8ca`, même image que le run d'origine).
+- Fichier `data/raw/extB_gpt_full_20261210_004108.jsonl`, 456 lignes (396 tours, 60 épisodes).
+  **SHA-256 : `5a9c90f0eb60603e44ee355926d559ed4ac93e2fb3f746dacd688e8b068a47f0`**
+- 60 épisodes sur 60, tous terminés par `submit` ; 6 à 8 tours par épisode (médiane 6) ; aucune
+  erreur d'API, aucune troncature, **aucun appel d'outil mal formé**, aucun appel multiple par
+  tour, aucune divergence ; effort `medium` sur les 396 tours ; 2 036 tokens de raisonnement sur
+  28 147 tokens de sortie ; entrée maximale 1 869 tokens par tour.
+- Coût réel : **1,0397 USD** (maximum 0,0229 par épisode) ; durée 764 s au total.
+- Dépense OpenAI cumulée de l'extension (sondes, pilotes, A et B complets) : **2.1502 USD** sur le
+  plafond de 25 USD. L'extension OpenAI est terminée côté collecte.
