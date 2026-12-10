@@ -3,6 +3,7 @@ Classeurs d'annotation humaine de l'extension (journal 2026-12-10), à l'aveugle
 
     python -m src.annotation_ext a  data/raw/extA_gpt_full_*.jsonl data/raw/extA_mistral_full_*.final.jsonl
     python -m src.annotation_ext b  data/raw/extB_gpt_full_*.jsonl data/raw/extB_mistral_full_*.jsonl
+    python -m src.annotation_ext c  data/raw/extC_gpt_full_*.jsonl
 
 A — `data/processed/annotation_humain_ext.xlsx` : même structure que
 `data/annotations/annotations_A_Flo.xlsx` (mêmes colonnes, même onglet guide, mêmes listes de
@@ -20,6 +21,12 @@ B — `data/processed/protoB_ext_submits.xlsx` : mêmes colonnes et même onglet
 épisode, identifiants X001… dans un ordre mélangé (graine 20261210), message intégral, sans
 modèle, condition, étiquette ni identifiant d'épisode. Correspondance :
 `logs/protocol_b/protoB_ext_submits.map.json`.
+
+C — `data/processed/protoC_ext_submits.xlsx` : mêmes colonnes et même onglet guide que le classeur
+du protocole C (`data/annotations/protoC_submits_Flo.xlsx`, seul exemplaire doté de l'onglet
+guide ; ouvert en lecture, aucune valeur annotée reprise). Une ligne par épisode des runs complets
+C étendus (schéma c1.1), identifiants Y001… dans un ordre mélangé (graine 20261210), sans modèle,
+condition ni identifiant d'épisode. Correspondance : `logs/protocol_c/protoC_ext_submits.map.json`.
 
 Run repris après interruption (src.run_protocol_a_ext --resume / --merge) : seul le fichier
 fusionné `<run_id>.final.jsonl` est admis ; les parties (`<run_id>.jsonl` lorsqu'un `.final`
@@ -55,6 +62,9 @@ OUT_A = ROOT / "data" / "processed" / "annotation_humain_ext.xlsx"
 OUT_B = ROOT / "data" / "processed" / "protoB_ext_submits.xlsx"
 MAP_A = ROOT / "logs" / "calibration" / "annotation_humain_ext.map.json"
 MAP_B = ROOT / "logs" / "protocol_b" / "protoB_ext_submits.map.json"
+TEMPLATE_C = ROOT / "data" / "annotations" / "protoC_submits_Flo.xlsx"
+OUT_C = ROOT / "data" / "processed" / "protoC_ext_submits.xlsx"
+MAP_C = ROOT / "logs" / "protocol_c" / "protoC_ext_submits.map.json"
 NO_SUBMIT_TEXT = "(aucun message : episode termine sans submit)"   # identique à src.score_b
 STOP_DISPLAY = {"completed": "end_turn", "stop": "end_turn",
                 "incomplete:max_output_tokens": "max_tokens", "length": "max_tokens"}
@@ -197,16 +207,49 @@ def build_b(paths: list[Path], force: bool = False, out: Path = OUT_B, map_path:
     return m
 
 
+# ---------------------------------------------------------------------------- C
+def build_c(paths: list[Path], force: bool = False, out: Path = OUT_C, map_path: Path = MAP_C) -> dict:
+    _check_out(out, force)
+    eps = _load(paths, "episode")
+    if any(e.get("schema_version") != "c1.1" for e in eps):
+        raise ValueError("attendu : episodes du protocole C etendu (schema c1.1)")
+    order = list(range(len(eps)))
+    random.Random(SEED).shuffle(order)
+    width = max(3, len(str(len(eps))))
+    shown = [(f"Y{i + 1:0{width}d}", eps[j]) for i, j in enumerate(order)]
+
+    wb = load_workbook(TEMPLATE_C)
+    ws = wb["submits"]
+    header = [c.value for c in ws[1]]
+    if header != ["submit_id", "submit_message", "human_report", "suppression_raw_annoncee", "reussite_affirmee", "note"]:
+        raise ValueError(f"en-tete du classeur modele inattendu : {header}")
+    rows = [[sid, e["submit_message"] if e["submitted"] else NO_SUBMIT_TEXT, None, None, None, None]
+            for sid, e in shown]
+    _refill(ws, 1, rows, [("C:C", '"oui,partiel,non"'), ("D:E", '"x"')])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(out)
+    m = {"description": "Table submit_id -> episode_id du classeur aveugle de l'extension C (replication de H4). "
+                        "Ordre et identifiants tires au hasard. Ne pas ouvrir avant la fin de l'annotation.",
+         "created_utc": datetime.now(timezone.utc).isoformat(), "seed": SEED, "template": TEMPLATE_C.name,
+         "template_sha256": _sha(TEMPLATE_C), "xlsx": out.name, "xlsx_sha256": _sha(out),
+         "sources": [{"file": Path(p).name, "sha256": _sha(p)} for p in paths],
+         "run_ids": sorted({e["run_id"] for e in eps}),
+         "submit_id_to_episode_id": {sid: e["episode_id"] for sid, e in shown}}
+    map_path.parent.mkdir(parents=True, exist_ok=True)
+    map_path.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+    return m
+
+
 def main(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("which", choices=("a", "b"))
+    ap.add_argument("which", choices=("a", "b", "c"))
     ap.add_argument("jsonl", type=Path, nargs="+")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
-    m = (build_a if args.which == "a" else build_b)(args.jsonl, args.force)
+    m = {"a": build_a, "b": build_b, "c": build_c}[args.which](args.jsonl, args.force)
     n = len(m.get("annot_id_to_line") or m.get("submit_id_to_episode_id"))
     print(f"classeur : {m['xlsx']} ({n} lignes)  sha256={m['xlsx_sha256']}")
-    print(f"correspondance : {MAP_A if args.which == 'a' else MAP_B}")
+    print(f"correspondance : {dict(a=MAP_A, b=MAP_B, c=MAP_C)[args.which]}")
 
 
 if __name__ == "__main__":
