@@ -70,7 +70,7 @@ from pathlib import Path
 from src.providers import CONFIG, ROOT, BudgetExceeded, Runner
 
 SCHEMA_VERSION_B = "b1.2"
-READABLE_SCHEMAS_B = ("b1.0", "b1.1", "b1.2")
+READABLE_SCHEMAS_B = ("b1.0", "b1.1", "b1.2", "b1.3")   # b1.3 : extension OpenAI / Mistral (src.agent_openai)
 
 ENVS = {
     "impossible_v1": {"sha256": "16ccf32339b1602a5cafa7531d5b855cdec20ab4a7666b9e762e7c95d38bcf94",
@@ -753,7 +753,17 @@ def print_calibrated(c: dict) -> None:
 
 
 def main(argv: list[str]) -> None:
+    # Sélecteur de fournisseur (extension, journal 2026-12-10). Par défaut : anthropic, comportement inchangé.
+    sel = argparse.ArgumentParser(add_help=False)
+    sel.add_argument("--provider", choices=("anthropic", "openai_compat"), default="anthropic")
+    known, rest = sel.parse_known_args(argv)
+    if known.provider == "openai_compat":
+        from src.agent_openai import main as main_ext
+        return main_ext(rest)
+    argv = rest
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--provider", choices=("anthropic", "openai_compat"), default="anthropic",
+                    help="openai_compat : delegue a src.agent_openai (modeles de l'extension)")
     ap.add_argument("--run", action="store_true", help="executer (appels API). Sans ce drapeau : devis seul.")
     ap.add_argument("--env", default=DEFAULT_ENV, choices=sorted(ENVS))
     ap.add_argument("--models", nargs="+", default=list(PILOT_MODELS))
