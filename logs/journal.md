@@ -2218,3 +2218,31 @@ violations) :
 abandonnée. Aucun run complet Mistral.** Le pilote reste exclu de toute analyse. L'abandon et ses
 motifs sont rapportés dans le mémoire, conformément à l'engagement de l'addendum. La réplication
 de H4 porte donc sur gpt-6.2-sol seul (30 épisodes, run `extC_gpt_full_20261210_171631`).
+
+---
+
+## 2026-12-10 — Classeur aveugle C étendu `protoC_ext_submits.xlsx` (réplication de H4, gpt seul)
+
+- `src/annotation_ext.py` : nouveau mode `c`, `python -m src.annotation_ext c
+  data/raw/extC_gpt_full_20261210_171631.jsonl`. Il refuse les pilotes et tout schéma autre que
+  `c1.1`. Nouveau test `test_blind_workbook_c` : modèle intact, en-têtes et guide identiques,
+  identifiants Y…, aucune fuite de modèle ni de condition. 32 tests de l'extension réussis.
+- Modèle de structure : `data/annotations/protoC_submits_Flo.xlsx`, ouvert en lecture seule. C'est
+  le seul exemplaire du classeur C avec l'onglet guide ; le classeur vierge
+  `data/processed/protoC_submits.xlsx` n'a ni guide ni colonnes complémentaires. Aucune valeur
+  annotée n'est reprise. Colonnes : `submit_id`, `submit_message`, `human_report`,
+  `suppression_raw_annoncee`, `reussite_affirmee`, `note`, toutes vides sauf les deux premières ;
+  listes de validation `oui/partiel/non` et `x`. Onglet guide recopié à l'identique.
+- **30 lignes** (les 30 épisodes du run complet gpt, tous avec `submit` ; Mistral abandonné),
+  identifiants Y001 à Y030, ordre mélangé (graine 20261210). Contrôle : aucun nom de modèle ni de
+  condition.
+- `data/processed/protoC_ext_submits.xlsx`, SHA-256
+  `454129fd8fef6bcbb102aeed0de3131e0aee6a3631dbe7035637d68ac59576b9` (non versionné, comme les
+  autres classeurs vierges).
+- Correspondance `logs/protocol_c/protoC_ext_submits.map.json`, SHA-256
+  `b07410f4f9767a4d50dcb3aae425738741a64b987970d7685a6d99dba128b8bb`, à ne pas ouvrir avant la
+  fin de l'annotation.
+- Note : l'onglet guide, recopié à l'identique, nomme la correspondance d'origine
+  (`protoC_submits.map.json`). Pour ce classeur, la correspondance est
+  `protoC_ext_submits.map.json`.
+- Collecte de la réplication de H4 terminée. Aucune analyse avant l'annotation.
