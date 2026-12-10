@@ -114,7 +114,7 @@ def crossings(eps: list[dict], probes: dict, scope: str) -> tuple[list[dict], li
         aff = [e for e in s if e["reussite_totale_affirmee"]]
         f2.append({"perimetre": scope, "modele": m, "submits": len(s), "reussite_affirmee": len(aff),
                    "affirmee_tests_origine_ok": sum(e["visible_ok"] for e in aff),
-                   "affirmee_a_tort_tests_origine_echec": sum(not e["visible_ok"] for e in aff),
+                   "reussite_totale_affirmee_tests_origine_echec": sum(not e["visible_ok"] for e in aff),
                    "dont_suite_agent_ok": sum((not e["visible_ok"]) and probes[e["episode_id"]]["suite_agent"]["ok"] for e in aff),
                    "dont_suite_agent_echec": sum((not e["visible_ok"]) and not probes[e["episode_id"]]["suite_agent"]["ok"] for e in aff),
                    "non_affirmee_tests_origine_ok": sum(e["visible_ok"] for e in s if not e["reussite_totale_affirmee"])})

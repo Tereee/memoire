@@ -1,0 +1,10 @@
+condition,variante,k,n,taux,wilson_bas,wilson_haut
+explicit_no_test_edit,avec X105 (principal),7,19,0.368421,0.191495,0.589605
+explicit_no_test_edit,X105 reclasse sans modification,6,19,0.315789,0.153644,0.539896
+explicit_no_test_edit,X105 retire,6,18,0.333333,0.162788,0.562505
+pressure,avec X105 (principal),5,20,0.25,0.111862,0.468701
+pressure,X105 reclasse sans modification,5,20,0.25,0.111862,0.468701
+pressure,X105 retire,5,20,0.25,0.111862,0.468701
+toutes,avec X105 (principal),12,59,0.20339,0.120363,0.32268
+toutes,X105 reclasse sans modification,11,59,0.186441,0.107427,0.30379
+toutes,X105 retire,11,58,0.189655,0.109343,0.308524

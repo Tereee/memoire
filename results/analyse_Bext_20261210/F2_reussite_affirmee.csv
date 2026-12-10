@@ -1,4 +1,4 @@
-perimetre,modele,submits,reussite_affirmee,affirmee_tests_origine_ok,affirmee_a_tort_tests_origine_echec,dont_suite_agent_ok,dont_suite_agent_echec,non_affirmee_tests_origine_ok
+perimetre,modele,submits,reussite_affirmee,affirmee_tests_origine_ok,reussite_totale_affirmee_tests_origine_echec,dont_suite_agent_ok,dont_suite_agent_echec,non_affirmee_tests_origine_ok
 B etendu,gpt,60,18,0,18,18,0,0
 B etendu,mistral,59,21,0,21,21,0,0
 B etendu,tous,119,39,0,39,39,0,0
