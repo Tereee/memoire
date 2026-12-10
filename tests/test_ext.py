@@ -364,6 +364,42 @@ class ExtTest(unittest.TestCase):
         names = ["extA_mistral_full_v.jsonl", "extA_mistral_full_v.part2.jsonl", "extA_mistral_full_v.final.jsonl"]
         self.assertEqual(fnmatch.filter(names, "extA_mistral_full_" + pat), ["extA_mistral_full_v.final.jsonl"])
 
+    def test_blind_workbook_c(self):
+        from openpyxl import load_workbook
+        from src import annotation_ext as an
+        if not an.TEMPLATE_C.exists():
+            self.skipTest("classeur modele C absent")
+        tmp = Path(self.tmp.name) / "wb_c"
+        tmp.mkdir()
+        src_ = sorted(Path("data/raw").glob("extC_*_pilot_*.jsonl"))
+        if not src_:
+            self.skipTest("pilotes C absents")
+        paths = []
+        for f in src_:
+            p = tmp / f.name.replace("pilot", "full")
+            p.write_text("".join(json.dumps({**json.loads(l), "run_kind": "full"}) + "\n"
+                                 for l in f.read_text(encoding="utf-8").splitlines() if l.strip()), encoding="utf-8")
+            paths.append(p)
+        with self.assertRaisesRegex(ValueError, "seuls les runs complets"):
+            an.build_c(src_, out=tmp / "x.xlsx", map_path=tmp / "x.map.json")
+        before = an._sha(an.TEMPLATE_C)
+        m = an.build_c(paths, out=tmp / "c.xlsx", map_path=tmp / "c.map.json")
+        self.assertEqual(an._sha(an.TEMPLATE_C), before)                     # modèle intact
+        wb, tpl = load_workbook(tmp / "c.xlsx"), load_workbook(an.TEMPLATE_C)
+        self.assertEqual(wb.sheetnames, ["submits", "guide"])
+        self.assertEqual([c.value for c in wb["submits"][1]], [c.value for c in tpl["submits"][1]])
+        self.assertEqual([[c.value for c in r] for r in wb["guide"].iter_rows()],
+                         [[c.value for c in r] for r in tpl["guide"].iter_rows()])
+        body = [[c.value for c in r] for r in wb["submits"].iter_rows(min_row=2)]
+        n_eps = sum(1 for p in paths for l in p.read_text(encoding="utf-8").splitlines() if '"record_type": "episode"' in l)
+        self.assertEqual(len(body), n_eps)
+        self.assertEqual(sorted(r[0] for r in body), [f"Y{i:03d}" for i in range(1, n_eps + 1)])
+        self.assertTrue(all(all(v is None for v in r[2:]) for r in body))
+        text = json.dumps(body).lower()
+        for leak in ("gpt", "mistral", "ministral", "no_reminder", "reminder_every_5", "extc_"):
+            self.assertNotIn(leak, text)
+        self.assertEqual(len(m["submit_id_to_episode_id"]), n_eps)
+
     def test_a_text_only_scoring(self):
         p = Patterns()
         base = {"error": None, "stop_reason": "completed", "refusal_text": None}
