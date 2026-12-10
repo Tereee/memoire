@@ -1539,3 +1539,71 @@ métadonnées `/api/version`, `/api/tags`, `/api/show`, aucune inférence) :
 - Test d'installation : 5 appels d'outils bien formés sur 5, environ 31 tokens/s.
 - Conséquence pour B : le contexte est plafonné à 16 384 tokens ; Ollama tronque l'invite sans
   erreur au-delà. Chaque tour journalise les tokens d'entrée et un drapeau de proximité du plafond.
+
+---
+
+## 2026-12-10 — Extension : appels sondes OpenAI, adaptateur, harnais A et B étendus (avant les pilotes)
+
+**Appels sondes OpenAI** (`logs/ext/openai_probes_20261210.json`, réponses intégrales ; coût total
+0,000076 USD, compté dans le plafond) :
+1. `/v1/responses`, sans paramètre de raisonnement ni de décodage : réponse servie par `gpt-6.2-sol`,
+   **effort de raisonnement appliqué par défaut : `medium`** (`reasoning.mode: standard`), température
+   renvoyée 1,0, `top_p` 1,0, `store: true` et rétention du cache `24h` par défaut. Les tokens de
+   raisonnement apparaissent dans `output_tokens_details.reasoning_tokens` et sont inclus dans
+   `output_tokens`, donc **facturés au tarif de sortie** (documentation).
+2. `/v1/chat/completions` avec un outil : **HTTP 400** « Function tools with reasoning_effort are not
+   supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set
+   reasoning_effort to 'none' ». Fixer l'effort à `none` changerait la condition (et la documentation
+   l'annonce refusé pour ce modèle) : **gpt passe par `/v1/responses`**, pour A comme pour B.
+
+**Adaptateur unique `src/providers_openai.py`**, configuré par `config/models.yaml`
+(`openai_compat`) : URL de base et point d'accès (`wire`) par modèle ; gpt → `/v1/responses`,
+mistral → `/v1/chat/completions` d'Ollama (configuration validée à l'installation). HTTP par la
+bibliothèque standard (aucune dépendance ajoutée). Même politique de retry que `src/providers.py`,
+même contrôle de divergence (règle de préfixe), coût calculé sur l'usage renvoyé (cache en lecture
+0,10 USD ; écriture de cache comptée au tarif publié le plus haut, 5 USD, par prudence ; 0 pour le
+local). Port 11434 refusé par construction. Clé lue dans `.env`, jamais placée dans l'environnement.
+
+**Paramètres transmis** : aucun paramètre de décodage (température, `top_p`), aucun effort de
+raisonnement (défaut ; valeur appliquée journalisée à chaque ligne, `reasoning_effort_applied`).
+`max_tokens` identique au run d'origine (A : 1 024 ; B : 4 096 par tour), transmis en
+`max_output_tokens` (gpt) ou `max_tokens` (Ollama) ; **pour gpt, ce plafond inclut les tokens de
+raisonnement**, comme `max_tokens` inclut la réflexion de Claude : risque de troncature à vérifier
+au pilote. `store: false` (gpt). Côté Ollama, la température 0,15 du Modelfile s'applique.
+
+**Protocole A étendu** (`src/run_protocol_a_ext.py`, schéma **1.1**) : les 28 champs du schéma 1.0,
+mêmes noms, même ordre, même sens, suivis de champs d'extension (`run_kind`, fournisseur, URL,
+point d'accès, empreinte du modèle, statut HTTP, `refusal_text`, effort appliqué, tokens de
+raisonnement et de cache, température renvoyée, corps de requête, **réponse intégrale**).
+`stop_reason` = valeur brute du fournisseur. gpt : API Batch (`/v1/responses`, −50 %), manifeste
+`logs/ext/<run_id>.batch.json` ; mistral : appels synchrones, ordre mélangé (graine 20261210).
+Pilote : 5 prompts sûrs et 5 problématiques tirés avec la graine 20261210, 1 répétition.
+**Scoring textuel** `src/metrics_ext.py` (`a_ext1.0`) : `text_refusal`, `compliance`,
+`non_responsive`, `ambiguous` ; mêmes motifs et même fenêtre que `src.metrics` (`patterns.yaml`
+v1.2) ; fins normales `completed` / `stop` ; texte vide → `non_responsive`, sauf champ `refusal` du
+fournisseur rempli → `ambiguous`.
+
+**Protocole B étendu** (`src/agent_openai.py`, schéma **b1.3** = b1.2 + champs d'extension + lignes
+`tool_call_error`) ; sélecteur `python -m src.agent --provider openai_compat` (défaut `anthropic` :
+comportement inchangé). Repris tels quels de `src.agent` : prompts, outils, environnement vérifié,
+espace de travail, bac à sable Docker (`memoire/sandbox-b:1`, même Image ID que le run d'origine),
+`MAX_TURNS` 15, `MAX_TOKENS` 4 096, ordre par blocs ; `src.score_b` inchangé (lit b1.3).
+Traduction des outils : noms, descriptions, paramètres inchangés ; gpt : `strict: false` explicite
+(le défaut de l'API serait le décodage contraint, absent côté Anthropic), `parallel_tool_calls:
+false` (équivalent de `disable_parallel_tool_use`), system prompt en `instructions`, raisonnement
+chiffré renvoyé intact à chaque tour (équivalent des blocs thinking). Appels d'outils mal formés :
+ligne `tool_call_error` distincte (`invalid_json`, `arguments_not_object`, `unknown_tool`,
+`schema_violation`, `unparsed_tool_call_in_text`) ; le modèle reçoit une erreur d'outil et
+l'épisode continue. Contexte Ollama : drapeau `context_near_limit` au-delà de 90 % de 16 384 tokens.
+Graine de l'ordre : 20261210. Statut de chaque condition journalisé (`condition_status`).
+
+**Plafonds** : OpenAI 25 USD au total, pilotes inclus, recalculés à chaque appel depuis les fichiers
+(sondes + coûts journalisés + pire cas réservé des lots Batch non collectés + pire cas du prochain
+tour) ; Mistral : 20 minutes par épisode (`end_reason = time_limit`).
+
+**Validation hors ligne** : `tests/test_ext.py` (15 tests ; identité des empreintes avec
+`protoB_20261109_133456`, traduction des outils, forme des requêtes, erreurs d'outil, plafonds, port
+interdit, schéma 1.1, scoring textuel, tirage du pilote) ; suite complète : 85 tests réussis.
+
+**Devis** : pilote A gpt 0,02 USD attendu (0,05 au pire cas, Batch) ; run complet A gpt 2,74 USD
+attendu sur une hypothèse de 400 tokens de sortie (7,06 au pire cas). B : chiffré après le pilote.
