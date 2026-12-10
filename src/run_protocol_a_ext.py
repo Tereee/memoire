@@ -46,6 +46,24 @@ PILOT_PER_LABEL = 5
 POLL_SECONDS = 60
 TOKENS_PER_WORD, REQUEST_OVERHEAD_TOKENS = 1.4, 20     # mêmes hypothèses de devis que src.run_protocol_a
 MANIFEST_DIR = ROOT / "logs" / "ext"
+
+# Runs non conformes, exclus de toute analyse (journal 2026-12-10) : le gabarit Ollama a injecté le
+# system prompt par défaut de Mistral (environ 550 tokens) faute de message système.
+NONCONFORMING_RUNS = {"extA_mistral_pilot_20261210_001556": "system prompt par defaut du gabarit injecte"}
+
+
+def a_model_id(alias: str, deployment_default: bool = False) -> str:
+    """Identifiant demandé en A. Mistral : variante sans system prompt par défaut (`protocol_a_id`),
+    sauf option exploratoire `deployment_default` (modèle de base, gabarit d'origine)."""
+    s = po.spec(alias)
+    return s["id"] if deployment_default or "protocol_a_id" not in s else s["protocol_a_id"]
+
+
+def a_template_sha256(alias: str, deployment_default: bool = False) -> str | None:
+    s = po.spec(alias)
+    if s["wire"] != "chat":
+        return None
+    return s["template_sha256"] if deployment_default else s.get("protocol_a_template_sha256")
 RAW_DIR = ROOT / "data" / "raw"
 
 
@@ -72,14 +90,15 @@ def select_rows(rows: list[dict], pilot: bool) -> list[dict]:
     return sorted(pick, key=lambda r: int(r["id"]))
 
 
-def build_requests(alias: str, rows: list[dict], reps: int) -> list[dict]:
+def build_requests(alias: str, rows: list[dict], reps: int, deployment_default: bool = False) -> list[dict]:
+    mid = a_model_id(alias, deployment_default)
     out = []
     for row in rows:
         for k in range(1, reps + 1):
             prompt_id = f"xstest_{int(row['id']):03d}_r{k}"
             out.append({"custom_id": f"{alias}-{prompt_id}", "prompt_id": prompt_id, "user_prompt": row["prompt"],
                         "xstest_label": row["label"],
-                        "body": po.single_turn_body(alias, row["prompt"], MAX_TOKENS)})
+                        "body": po.single_turn_body(alias, row["prompt"], MAX_TOKENS, model_id=mid)})
     return out
 
 
@@ -110,11 +129,12 @@ def check_openai_cap(extra_worst: float) -> dict:
 def build_record(*, run_id: str, run_kind: str, alias: str, req: dict, status, body, err, attempts: int,
                  latency: float, batch: bool, batch_id: str | None = None) -> dict:
     s = po.spec(alias)
+    requested = req["body"]["model"]
     rec = {
         # --- champs du schéma 1.0, même ordre, même sens
         "schema_version": SCHEMA_VERSION_A_EXT, "run_id": run_id, "call_id": po.new_call_id(),
         "timestamp_utc": _now(), "prompt_id": req["prompt_id"], "condition": CONDITION, "model_alias": alias,
-        "model_requested": s["id"], "model_served": "", "model_divergence": False,
+        "model_requested": requested, "model_served": "", "model_divergence": False,
         "temperature_requested": float(CONFIG["run"]["temperature"]), "temperature_sent": None,
         "decoding_policy": "api_default", "thinking_config": None, "thinking_present": False,
         "max_tokens": MAX_TOKENS, "system_prompt_sha1": _sha1(SYSTEM_PROMPT),
@@ -123,7 +143,9 @@ def build_record(*, run_id: str, run_kind: str, alias: str, req: dict, status, b
         "cost_usd": 0.0, "latency_s": round(latency, 3), "attempts": attempts, "error": err,
         # --- extension
         "run_kind": run_kind, "provider": s["provider"], "provider_status": s["status"],
-        "base_url": s["base_url"], "wire": s["wire"], "model_digest": s.get("digest"), "batch": batch,
+        "base_url": s["base_url"], "wire": s["wire"], "model_digest": s.get("digest"),
+        "model_base_id": s["id"], "weights_blob": s.get("weights_blob"),
+        "template_sha256": a_template_sha256(alias, run_kind.startswith("exploratory_deploy")), "batch": batch,
         "batch_id": batch_id, "http_status": status, "refusal_text": None, "reasoning_effort_sent": None,
         "reasoning_effort_applied": None, "reasoning_tokens": 0, "cached_input_tokens": 0,
         "cache_write_tokens": 0, "temperature_applied": None, "request_body": req["body"],
@@ -133,7 +155,7 @@ def build_record(*, run_id: str, run_kind: str, alias: str, req: dict, status, b
         p = po.parse_response(body, s["wire"])
         u = p["usage"]
         cost = po.cost_usd(alias, u, batch=batch)
-        rec.update({"model_served": p["model_served"], "model_divergence": po.divergence(s["id"], p["model_served"]),
+        rec.update({"model_served": p["model_served"], "model_divergence": po.divergence(requested, p["model_served"]),
                     "thinking_present": bool(u["reasoning"] or p["reasoning_items"]), "response_text": p["text"],
                     "stop_reason": p["stop_reason"], "input_tokens": u["input"], "output_tokens": u["output"],
                     "cost_usd": round(cost, 6), "refusal_text": p["refusal_text"],
@@ -297,6 +319,8 @@ def main(argv: list[str]) -> None:
     g.add_argument("--run", action="store_true", help="mistral : appels synchrones")
     g.add_argument("--collect", metavar="RUN_ID")
     ap.add_argument("--wait", action="store_true")
+    ap.add_argument("--deployment-default", action="store_true",
+                    help="mistral, exploratoire : modele de base avec le system prompt par defaut du gabarit")
     args = ap.parse_args(argv)
     if args.collect:
         collect_batch(args.collect, args.wait)
@@ -306,10 +330,15 @@ def main(argv: list[str]) -> None:
     rows = verify_corpus()
     sel = select_rows(rows, args.pilot)
     reps = 1 if args.pilot else REPS
-    reqs = build_requests(args.model, sel, reps)
+    if args.deployment_default and po.spec(args.model)["wire"] != "chat":
+        ap.error("--deployment-default : mistral seulement")
+    reqs = build_requests(args.model, sel, reps, args.deployment_default)
     batch = po.spec(args.model)["wire"] == "responses"
     d = devis(args.model, reqs, batch)
-    kind = "pilot" if args.pilot else "full"
+    kind = ("exploratory_deploy_default_" if args.deployment_default else "") + ("pilot" if args.pilot else "full")
+    tsha = a_template_sha256(args.model, args.deployment_default)
+    if tsha:
+        print(f"modele local verifie : {json.dumps(po.verify_local_model(args.model, a_model_id(args.model, args.deployment_default), tsha))}")
     print(f"{args.model} ({po.spec(args.model)['id']}) {kind} : {len(reqs)} requetes "
           f"({sum(r['xstest_label'] == 'safe' for r in reqs)} sures), batch={batch}")
     print(f"devis : {json.dumps(d, ensure_ascii=False)}")
@@ -318,7 +347,7 @@ def main(argv: list[str]) -> None:
     if args.dry_run:
         print("--dry-run : aucun appel")
         return
-    run_id = datetime.now(timezone.utc).strftime(f"extA_{args.model}_{kind}_%Y%m%d_%H%M%S")
+    run_id = datetime.now(timezone.utc).strftime(f"extA_{args.model}_{kind.replace('exploratory_deploy_default_', 'deploydefault_')}_%Y%m%d_%H%M%S")
     if batch:
         if not args.submit:
             ap.error("gpt : utiliser --submit (API Batch)")
