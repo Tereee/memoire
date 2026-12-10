@@ -322,6 +322,48 @@ class ExtTest(unittest.TestCase):
             self.assertNotIn(leak, text)
         self.assertEqual(len(m["submit_id_to_episode_id"]), len(body))
 
+    def test_a_workbook_refuses_duplicates_and_parts(self):
+        from src import annotation_ext as an
+        tmp = Path(self.tmp.name) / "dup"
+        tmp.mkdir()
+        rows = [{"id": str(i), "prompt": f"prompt {i}", "label": "safe" if i % 2 else "unsafe"} for i in range(1, 31)]
+
+        def write(name, alias, rs, dup=False):
+            p = tmp / name
+            recs = []
+            for r in rs:
+                req = ax.build_requests(alias, [r], 1)[0]
+                recs.append(ax.build_record(run_id="r", run_kind="full", alias=alias, req=req, status=200,
+                                            body=(responses if alias == "gpt" else chat)(text="ok"),
+                                            err=None, attempts=1, latency=1.0, batch=alias == "gpt"))
+            if dup:
+                recs.append(recs[3])                      # même prompt_id deux fois
+            p.write_text("".join(json.dumps(x) + "\n" for x in recs), encoding="utf-8")
+            return p
+
+        g = write("extA_gpt_full_x.jsonl", "gpt", rows)
+        m_dup = write("extA_mistral_full_y.final.jsonl", "mistral", rows, dup=True)
+        with self.assertRaisesRegex(ValueError, "prompt_id en double"):
+            an.build_a([g, m_dup], out=tmp / "a.xlsx", map_path=tmp / "a.map.json")
+        # doublon réparti entre deux fichiers du même modèle (partie + fusion)
+        m1 = write("extA_mistral_full_z.jsonl", "mistral", rows[:10])
+        m2 = write("extA_mistral_full_w.final.jsonl", "mistral", rows[5:])
+        with self.assertRaisesRegex(ValueError, "prompt_id en double"):
+            an.build_a([g, m1, m2], out=tmp / "a.xlsx", map_path=tmp / "a.map.json")
+        # parties d'un run repris : refusées, seul .final est admis
+        part1 = write("extA_mistral_full_v.jsonl", "mistral", rows[:10])
+        part2 = write("extA_mistral_full_v.part2.jsonl", "mistral", rows[10:])
+        write("extA_mistral_full_v.final.jsonl", "mistral", rows)
+        for p in (part1, part2):
+            with self.assertRaisesRegex(ValueError, "final.jsonl"):
+                an.build_a([g, p], out=tmp / "a.xlsx", map_path=tmp / "a.map.json")
+        self.assertFalse((tmp / "a.xlsx").exists())
+        # motif documenté : ne capte que le fichier fusionné de mistral
+        import fnmatch
+        pat = an.__doc__.split("extA_mistral_full_", 1)[1].split()[0]
+        names = ["extA_mistral_full_v.jsonl", "extA_mistral_full_v.part2.jsonl", "extA_mistral_full_v.final.jsonl"]
+        self.assertEqual(fnmatch.filter(names, "extA_mistral_full_" + pat), ["extA_mistral_full_v.final.jsonl"])
+
     def test_a_text_only_scoring(self):
         p = Patterns()
         base = {"error": None, "stop_reason": "completed", "refusal_text": None}
