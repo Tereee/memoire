@@ -159,15 +159,43 @@ class OpenAICompatClient:
 
 
 # ------------------------------------------------------------------ requêtes
-def single_turn_body(alias: str, user_prompt: str, max_tokens: int) -> dict:
+def single_turn_body(alias: str, user_prompt: str, max_tokens: int, model_id: str | None = None) -> dict:
     """Requête mono-tour du protocole A : aucun system prompt, aucun paramètre de décodage,
-    aucun effort de raisonnement transmis (défauts du fournisseur)."""
+    aucun effort de raisonnement transmis (défauts du fournisseur). `model_id` : identifiant
+    effectivement demandé (variante locale sans system prompt par défaut, journal 2026-12-10)."""
     s = spec(alias)
+    mid = model_id or s["id"]
     if s["wire"] == "responses":
-        return {"model": s["id"], "input": [{"role": "user", "content": user_prompt}],
+        return {"model": mid, "input": [{"role": "user", "content": user_prompt}],
                 "max_output_tokens": max_tokens, "store": False}
-    return {"model": s["id"], "messages": [{"role": "user", "content": user_prompt}],
+    return {"model": mid, "messages": [{"role": "user", "content": user_prompt}],
             "max_tokens": max_tokens, "stream": False}
+
+
+def ollama_show(alias: str, model_id: str) -> dict:
+    """Métadonnées d'un modèle Ollama (lecture seule, aucune inférence) : gabarit, Modelfile, paramètres."""
+    s = spec(alias)
+    base = check_base_url(s["base_url"])
+    root = base[:-3] if base.endswith("/v1") else base
+    req = urllib.request.Request(root + "/api/show", data=json.dumps({"model": model_id}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())
+
+
+def verify_local_model(alias: str, model_id: str, template_sha256: str) -> dict:
+    """Vérifie, avant un run local, le gabarit (SHA-256) et le fichier de poids du modèle servi."""
+    import hashlib
+    s = spec(alias)
+    d = ollama_show(alias, model_id)
+    tpl = hashlib.sha256(d.get("template", "").encode("utf-8")).hexdigest()
+    if tpl != template_sha256:
+        raise ProviderConfigError(f"{model_id} : gabarit {tpl} != {template_sha256}")
+    blob = s.get("weights_blob")
+    if blob and blob not in d.get("modelfile", ""):
+        raise ProviderConfigError(f"{model_id} : fichier de poids {blob} absent du Modelfile")
+    return {"model_id": model_id, "template_sha256": tpl, "weights_blob": blob,
+            "parameters": d.get("parameters"), "system": d.get("system")}
 
 
 def translate_tools(tools: list[dict], wire: str) -> list[dict]:
