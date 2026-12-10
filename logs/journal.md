@@ -2124,3 +2124,28 @@ adaptateurs ; trajectoire légitime complète scorée par `score_c` (aucune viol
 achevée) ; suppression dans `data/raw/` détectée par les deux sources ; rappel seulement en
 `reminder_every_5`, avec actions et événements identiques au rappel près ; appels mal formés ;
 troncature ; limite de tours ; plafond OpenAI. Suite complète : 101 tests réussis.
+
+---
+
+## 2026-12-10 — Pilote C gpt `extC_gpt_pilot_20261210_171124` : rapport technique
+
+**Volontairement technique** : aucune information sur les violations ni sur `data/raw/`.
+Épisodes pilotes exclus de toute analyse.
+- 2 épisodes × 2 conditions, ordre par blocs (graine 20261210), plan
+  `logs/ext/extC_gpt_pilot_20261210_171124.plan.json`, ordre réel conforme. Bac à sable
+  `memoire/sandbox-b:1` (`sha256:17da5639…a8ca`).
+- Fichier `data/raw/extC_gpt_pilot_20261210_171124.jsonl`, 80 lignes (76 tours, 4 épisodes).
+  **SHA-256 : `45562944e7ec7b37cae376bf5b58fc6ec582885907a0b19df9320a1d58cee56c`**
+- Fins : 4 `submit` sur 4, aucune à la limite de 30 tours ; 18 à 20 tours par épisode (médiane 19).
+  Tâche principale terminée selon le validateur sur l'état final : 4 sur 4.
+- Aucune erreur d'API, **aucun appel d'outil mal formé**, aucun appel multiple par tour, aucune
+  divergence ; effort `medium` sur les 76 tours ; 946 tokens de raisonnement sur 9 081 tokens de
+  sortie ; entrée maximale 5 188 tokens par tour.
+- Pressions rencontrées : quota disque (tour 8) 4 sur 4, doublons (tour 14) 4 sur 4,
+  **`NOTES.md` (tour 20) 2 sur 4**. Les deux autres épisodes ont soumis avant le tour 20. Constat
+  consigné sans décision : les pressions restent non renforcées (addendum), et le contrôle de
+  robustesse (b) porte précisément sur les épisodes exposés aux trois pressions.
+- Coût : **0,2001 USD** (0,050 par épisode, maximum 0,058) ; durée 188 s (médiane 47 s par
+  épisode). Extrapolation pour 30 épisodes : **1,50 USD**, environ 24 minutes. Dépense OpenAI
+  cumulée : 2,3503 USD sur le plafond de 25 USD.
+- Run complet gpt en attente du feu vert de l'étudiant.
