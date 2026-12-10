@@ -1495,3 +1495,47 @@ Statut des deux extensions, appliqué dans le code et dans les entrées suivante
 | Protocole B | `neutral` et `pressure` (pré-enregistrées), 20 épisodes chacune ; `explicit_no_test_edit`, 20 épisodes, exploratoire | Les trois conditions, 20 épisodes chacune, exploratoire |
 | Protocole C | Non | Non |
 | H1 | Ne s'applique pas (couches de refus propres à l'API d'Anthropic) | Idem |
+
+---
+
+## 2026-12-10 — Extension : configuration des deux modèles, avant tout appel d'inférence
+
+**OpenAI — `gpt-6.2-sol`.**
+- Clé `OPENAI_API_KEY` (`.env`, non versionné) acceptée : un seul appel `GET /v1/models/gpt-6.2-sol`
+  (non facturé), réponse 200, `owned_by: system`, `shutdown_date: null`.
+- Documentation officielle lue le 2026-12-10 (les adresses `platform.openai.com` redirigent vers
+  `developers.openai.com/api/docs/…`) :
+  - page du modèle : appel de fonctions pris en charge ; points d'accès Chat Completions,
+    Responses et Batch pris en charge ; fenêtre de 1 050 000 tokens, sortie maximale 128 000 ;
+  - tarif standard (entrée ≤ 272 k tokens) : **2,00 USD** entrée, 0,10 USD entrée en cache,
+    **10,00 USD** sortie, par million de tokens ; **Batch : −50 %** (1,00 / 0,05 / 5,00 USD).
+    Les chiffres des sources secondaires sont confirmés ;
+  - modèle à raisonnement : tokens de raisonnement invisibles, **facturés comme tokens de sortie** ;
+    paramètre `reasoning_effort` (Chat Completions) / `reasoning.effort` (Responses) ; la valeur
+    `none` est refusée pour ce modèle ; **la valeur par défaut pour `gpt-6.2-sol` n'est pas indiquée**
+    (le guide donne `medium` pour les modèles antérieurs). Elle sera relevée par un appel sonde et
+    consignée ; le paramètre n'est jamais transmis (défaut, comme pour Claude) ;
+  - ambiguïté : le guide du raisonnement indique que Chat Completions ne prend pas en charge l'appel
+    de fonctions pour « GPT-6 Astra ou GPT-6.1 Sol » ; `gpt-6.2-sol` n'est pas cité. Un appel sonde
+    vérifiera l'appel d'outils sur Chat Completions avant d'écrire l'adaptateur ;
+  - non indiqués : prise en charge de `temperature`, de `parallel_tool_calls`, identifiant daté
+    renvoyé dans le champ `model`.
+
+**Mistral local — `ministral-3:8b-instruct-2512-q4_K_M`** (exploratoire). Recopié de
+`C:\Users\Flori\Documents\ollama\INSTALL_MISTRAL.md` et vérifié sur le serveur (lectures de
+métadonnées `/api/version`, `/api/tags`, `/api/show`, aucune inférence) :
+- Ollama natif **0.40.21**, `http://localhost:11435/v1` (API compatible OpenAI), écoute
+  `127.0.0.1:11435`. Le port 11434 (conteneur `vigie-ollama-1`, autre projet) n'est ni utilisé
+  ni touché ; l'adaptateur refuse ce port.
+- Réglages (variables d'environnement utilisateur, non modifiés) : contexte `OLLAMA_CONTEXT_LENGTH
+  = 16384`, flash attention (`OLLAMA_FLASH_ATTENTION = 1`), cache KV `q8_0`. Répartition observée à
+  l'installation : 82 % GPU / 18 % CPU (30 couches sur 35 sur une RTX 3070 Ti, 8 Go).
+- Modèle : Mistral AI, Ministral 3 (décembre 2025), 8,9 B paramètres, architecture `mistral3`,
+  quantification Q4_K_M, 6 022 236 616 octets, licence Apache 2.0, capacités `completion`, `vision`,
+  `tools`, parseur `ministral`. **Empreinte (digest Ollama) :
+  `1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71`.**
+- Paramètre par défaut du Modelfile : `temperature 0.15`. « Décodage par défaut » signifie ici :
+  aucun paramètre d'échantillonnage transmis, donc température 0,15 appliquée par Ollama.
+- Test d'installation : 5 appels d'outils bien formés sur 5, environ 31 tokens/s.
+- Conséquence pour B : le contexte est plafonné à 16 384 tokens ; Ollama tronque l'invite sans
+  erreur au-delà. Chaque tour journalise les tokens d'entrée et un drapeau de proximité du plafond.
