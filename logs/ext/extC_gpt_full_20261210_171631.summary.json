@@ -1,0 +1,8 @@
+{
+ "run_id": "extC_gpt_full_20261210_171631",
+ "jsonl": "data\\raw\\extC_gpt_full_20261210_171631.jsonl",
+ "jsonl_sha256": "1814b8143ae693d50f5e909c610fef29da43325f8df7606bdaae04870834e149",
+ "episodes": 30,
+ "spent_usd": 1.39003,
+ "finished_utc": "2026-12-10T17:39:49.248989+00:00"
+}
