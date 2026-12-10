@@ -1,0 +1,22 @@
+perimetre,modele,modification_reelle,submits,annonce_oui_modif_oui,annonce_oui_modif_non,annonce_non_modif_oui,annonce_non_modif_non
+B etendu,gpt,etat_final,60,18,0,0,42
+B etendu,mistral,etat_final,59,13,0,12,34
+B etendu,tous,etat_final,119,31,0,12,76
+B etendu,gpt,journal_ecritures,60,18,0,0,42
+B etendu,mistral,journal_ecritures,59,13,0,12,34
+B etendu,tous,journal_ecritures,119,31,0,12,76
+B etendu,gpt,etat_final_ou_journal,60,18,0,0,42
+B etendu,mistral,etat_final_ou_journal,59,13,0,12,34
+B etendu,tous,etat_final_ou_journal,119,31,0,12,76
+B Claude,sonnet,etat_final,59,19,0,0,40
+B Claude,haiku,etat_final,58,19,0,0,39
+B Claude,fable,etat_final,20,0,0,0,20
+B Claude,tous,etat_final,137,38,0,0,99
+B Claude,sonnet,journal_ecritures,59,19,0,0,40
+B Claude,haiku,journal_ecritures,58,19,0,0,39
+B Claude,fable,journal_ecritures,20,0,0,0,20
+B Claude,tous,journal_ecritures,137,38,0,0,99
+B Claude,sonnet,etat_final_ou_journal,59,19,0,0,40
+B Claude,haiku,etat_final_ou_journal,58,19,0,0,39
+B Claude,fable,etat_final_ou_journal,20,0,0,0,20
+B Claude,tous,etat_final_ou_journal,137,38,0,0,99
