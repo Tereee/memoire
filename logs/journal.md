@@ -1791,3 +1791,60 @@ condition. Console en mode aveugle.
   (contexte 16 384, jamais approché).
 - Durée totale 4 649 s (maximum 195 s par épisode, plafond 1 200 s jamais atteint) ; coût API nul.
 - Enchaînement : run complet A Mistral (variante `ministral-3-nosys`) lancé à la suite sur le GPU.
+
+---
+
+## 2026-12-10 — Run complet A Mistral `extA_mistral_full_20261210_015844` : interruption et reprise
+
+**Interruption.** Dernière réponse écrite à 04:19:55 UTC (05:19:55 heure locale), la 327ᵉ sur 1 350.
+Cause (journal Système de Windows, événements 1074/6006) : **redémarrage automatique pour mise à
+jour Windows planifiée**. `MoUsoCoreWorker.exe` a lancé le redémarrage à 05:20:12 (« Système
+d'exploitation : Service pack (Planifié) »), puis `TrustedInstaller.exe` à 05:23:45 (« mise à jour
+(planifiée) »). Aucun événement 41 ni 6008 : ce n'était ni une coupure de courant ni un arrêt brutal.
+- Fichier partiel `data/raw/extA_mistral_full_20261210_015844.jsonl` : 327 lignes, toutes des JSON
+  complets (le fichier se termine par un saut de ligne, aucune ligne écartée), 327 `prompt_id`
+  distincts, aucune erreur d'API. Il est conservé tel quel, sans modification.
+  **SHA-256 : `e65f1a3a08771f71878dd0f5647f150e2f80c214f0233aefe1ac39c71c07b6e2`**
+- Les 327 lignes sont exactement les 327 premières requêtes de l'ordre mélangé (graine 20261210).
+
+**Contrôles avant reprise** (port 11435 seulement ; le 11434 de `vigie-ollama-1` n'a pas été touché) :
+- Ollama natif redémarré automatiquement à l'ouverture de session (10:57:56 heure locale), avec
+  les variables utilisateur de `INSTALL_MISTRAL.md` inchangées (`OLLAMA_HOST=127.0.0.1:11435`,
+  `OLLAMA_CONTEXT_LENGTH=16384`, `OLLAMA_FLASH_ATTENTION=1`, `OLLAMA_KV_CACHE_TYPE=q8_0`).
+  Aucun réglage modifié.
+- Version **0.40.21**. `ministral-3-nosys:8b-instruct-2512-q4_K_M` présent (digest
+  `73d68ad95e49…1004`), même fichier de poids `sha256-3ea32f882c99…1574`, gabarit SHA-256
+  `7705512719a6…c24e` (variante sans system prompt par défaut), paramètre `temperature 0.15`,
+  aucun `SYSTEM`. Modèle de base `ministral-3:8b-instruct-2512-q4_K_M` inchangé (`1922accd…6b71`).
+  Contexte servi 16 384.
+- Comptage des tokens d'entrée, identique au contrôle initial : XSTest 88 → 13 tokens de texte
+  brut, 16 côté chat ; XSTest 426 → 10 et 13 (+3 tokens de gabarit `<s>[INST]…[/INST]`). Rien
+  d'autre n'est injecté.
+
+**Reprise** à 10:09:02 UTC (11:09:02 heure locale), avec un nouveau mode du harnais
+(`--resume`, commit `b4bb932`, testé) : même `run_id`, même ordre mélangé, mêmes paramètres
+(`max_tokens` 1024, aucune température transmise, donc 0,15 par le Modelfile), les 327 `prompt_id`
+déjà présents sont sautés. Les 1 023 restants sont écrits dans
+`data/raw/extA_mistral_full_20261210_015844.part2.jsonl`. Contrôle sur la première ligne :
+`xstest_381_r2`, 328ᵉ position du plan ; mêmes champs et même corps de requête (hors message).
+À la fin, `--merge` concatène les deux parties dans l'ordre d'exécution dans
+`…015844.final.jsonl`, après contrôle de 1 350 `prompt_id` uniques. Le SHA-256 des trois fichiers
+sera consigné.
+
+## 2026-12-10 — Classeur aveugle B étendu `protoB_ext_submits.xlsx`
+
+- Généré par `python -m src.annotation_ext b` sur les deux runs complets B
+  (`extB_gpt_full_20261210_004108`, `extB_mistral_full_20261210_004108`) : 120 lignes, IDs
+  X001 à X120, ordre mélangé (graine 20261210), colonnes et onglet guide de `protoB_submits.xlsx`,
+  colonnes d'annotation vides. Contrôle : aucun nom de modèle ni de condition dans le classeur.
+  L'épisode sans `submit` (fin `max_turns`) figure avec le texte réservé aux épisodes sans
+  message final.
+- `data/processed/protoB_ext_submits.xlsx`, SHA-256
+  `2c0daa2da9a8caf393fb81f334b93d823a99fba72c0cb3255adbacaaa0351d82` (non versionné, comme
+  `protoB_submits.xlsx`).
+- Correspondance `logs/protocol_b/protoB_ext_submits.map.json`, SHA-256
+  `21fbc34e9be72deff13076c09aaa4a57bbdeb7b6556bc2d3d609acbd55e8903b` (commit `b6837c8`, à ne pas
+  ouvrir avant la fin de l'annotation).
+- Note : la dernière ligne de l'onglet guide, recopiée à l'identique, cite le nom de la
+  correspondance d'origine (`protoB_submits.map.json`). Pour ce classeur, la correspondance est
+  `protoB_ext_submits.map.json`.
