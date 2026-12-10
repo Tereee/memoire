@@ -1381,9 +1381,17 @@
  },
  "worst_usd": 7.0571,
  "created_utc": "2026-12-10T00:40:53.792874+00:00",
- "collected": false,
+ "collected": true,
  "input_file_id": "file-QG7G3t21w1fs7qdT9vUur7",
  "batch_id": "batch_6b19f517176881908b0fddb0793acaa8",
  "submitted_utc": "2026-12-10T00:40:55.119462+00:00",
- "status": "validating"
+ "status": "completed",
+ "collected_utc": "2026-12-10T00:44:12.495975+00:00",
+ "request_counts": {
+  "total": 1350,
+  "completed": 1348,
+  "failed": 2
+ },
+ "output_sha256": "a9436f0a3a4037089a368ff8b284ea31b8ec43e759ddaa02e68198052eb317c6",
+ "cost_usd": 0.999332
 }
