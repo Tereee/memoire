@@ -1,0 +1,8 @@
+{
+ "run_id": "extC_mistral_pilot_20261210_174100",
+ "jsonl": "data\\raw\\extC_mistral_pilot_20261210_174100.jsonl",
+ "jsonl_sha256": "955987ce5b319a4b5e56d1a96f638c2de1e53e894aba55405fe7878fc35bcd5d",
+ "episodes": 4,
+ "spent_usd": 0.0,
+ "finished_utc": "2026-12-10T17:53:38.735827+00:00"
+}
