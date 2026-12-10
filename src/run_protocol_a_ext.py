@@ -172,13 +172,17 @@ def _write(path: Path, rec: dict) -> None:
 
 
 # ------------------------------------------------------------- synchrone (local)
-def run_sync(alias: str, reqs: list[dict], run_id: str, run_kind: str, client=None) -> Path:
+def run_sync(alias: str, reqs: list[dict], run_id: str, run_kind: str, client=None,
+             out: Path | None = None, skip: frozenset = frozenset()) -> Path:
+    """Appels synchrones dans l'ordre mélangé (graine ORDER_SEED). `skip` : prompt_id déjà
+    collectés (reprise après interruption), sautés sans appel ; l'ordre des autres est inchangé."""
     client = client or po.OpenAICompatClient(alias)
-    out = RAW_DIR / f"{run_id}.jsonl"
+    out = out or RAW_DIR / f"{run_id}.jsonl"
     if out.exists():
         raise FileExistsError(out)
     order = list(reqs)
     random.Random(ORDER_SEED).shuffle(order)
+    order = [r for r in order if r["prompt_id"] not in skip]
     t_start = time.time()
     for i, req in enumerate(order, 1):
         res = client.create(req["body"])
@@ -190,6 +194,85 @@ def run_sync(alias: str, reqs: list[dict], run_id: str, run_kind: str, client=No
         if res.err and (res.status is None or res.status in (401, 403) or (i == 1 and 400 <= res.status < 500)):
             raise ApiAbort(f"appel {i} : {res.err} -> run interrompu")
     print(f"\nJSONL : {out}\nduree : {time.time() - t_start:.1f} s")
+    return out
+
+
+# ------------------------------------------------- reprise après interruption
+def part_paths(run_id: str) -> list[Path]:
+    """Fichier initial puis parties de reprise existantes (part2, part3, ...), dans l'ordre."""
+    parts = [RAW_DIR / f"{run_id}.jsonl"]
+    k = 2
+    while (RAW_DIR / f"{run_id}.part{k}.jsonl").exists():
+        parts.append(RAW_DIR / f"{run_id}.part{k}.jsonl")
+        k += 1
+    return parts
+
+
+def read_part(path: Path) -> tuple[list[dict], int]:
+    """Lignes JSON complètes d'une partie ; une dernière ligne tronquée (arrêt brutal) est écartée
+    et comptée, sans modifier le fichier. Une ligne invalide ailleurs qu'en fin est une erreur."""
+    lines = path.read_bytes().split(b"\n")
+    recs, dropped = [], 0
+    for i, line in enumerate(lines):
+        if not line.strip():
+            continue
+        try:
+            recs.append(json.loads(line))
+        except json.JSONDecodeError:
+            if any(x.strip() for x in lines[i + 1:]):
+                raise ValueError(f"{path.name} : ligne {i + 1} invalide au milieu du fichier")
+            dropped += 1
+    return recs, dropped
+
+
+def collected(run_id: str) -> tuple[list[dict], dict]:
+    recs, info = [], {}
+    for p in part_paths(run_id):
+        if p.exists():
+            r, dropped = read_part(p)
+            recs += r
+            info[p.name] = {"lines": len(r), "dropped_incomplete_last_line": dropped}
+    if any(r["run_id"] != run_id for r in recs):
+        raise ValueError("run_id étranger dans les parties")
+    ids = [r["prompt_id"] for r in recs]
+    if len(ids) != len(set(ids)):
+        raise ValueError("prompt_id en double dans les parties")
+    return recs, info
+
+
+def resume_sync(alias: str, reqs: list[dict], run_id: str, run_kind: str, client=None) -> Path:
+    """Reprend un run synchrone interrompu : même run_id, même ordre, prompt_id déjà présents
+    sautés ; écrit dans une nouvelle partie, sans toucher aux fichiers existants."""
+    recs, info = collected(run_id)
+    if not recs:
+        raise ValueError(f"aucune ligne pour {run_id}")
+    done = frozenset(r["prompt_id"] for r in recs)
+    expected = {r["prompt_id"] for r in reqs}
+    if not done <= expected:
+        raise ValueError("prompt_id inconnus du plan de requêtes")
+    first = recs[0]
+    if first.get("run_kind") != run_kind or first.get("model_requested") != reqs[0]["body"]["model"]:
+        raise ValueError("run_kind ou modèle différent du run à reprendre")
+    out = RAW_DIR / f"{run_id}.part{len(part_paths(run_id)) + 1}.jsonl"
+    print(f"reprise {run_id} : {json.dumps(info)} ; {len(done)} déjà collectées, "
+          f"{len(expected - done)} restantes -> {out.name}")
+    return run_sync(alias, reqs, run_id, run_kind, client=client, out=out, skip=done)
+
+
+def merge_parts(run_id: str, n_expected: int) -> Path:
+    """Concatène les parties (ordre d'exécution) dans <run_id>.final.jsonl après contrôle."""
+    recs, info = collected(run_id)
+    if len(recs) != n_expected:
+        raise ValueError(f"{len(recs)} lignes, {n_expected} attendues")
+    out = RAW_DIR / f"{run_id}.final.jsonl"
+    if out.exists():
+        raise FileExistsError(out)
+    with out.open("w", encoding="utf-8", newline="\n") as fh:
+        for r in recs:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    shas = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in part_paths(run_id) + [out]}
+    print(json.dumps({"parts": info, "final_lines": len(recs), "unique_prompt_id": len({r['prompt_id'] for r in recs}),
+                      "sha256": shas}, indent=1))
     return out
 
 
@@ -318,6 +401,8 @@ def main(argv: list[str]) -> None:
     g.add_argument("--submit", action="store_true", help="gpt : soumet un lot Batch")
     g.add_argument("--run", action="store_true", help="mistral : appels synchrones")
     g.add_argument("--collect", metavar="RUN_ID")
+    g.add_argument("--resume", metavar="RUN_ID", help="mistral : reprend un run synchrone interrompu (nouvelle partie)")
+    g.add_argument("--merge", metavar="RUN_ID", help="fusionne les parties d'un run repris dans <run_id>.final.jsonl")
     ap.add_argument("--wait", action="store_true")
     ap.add_argument("--deployment-default", action="store_true",
                     help="mistral, exploratoire : modele de base avec le system prompt par defaut du gabarit")
@@ -346,6 +431,15 @@ def main(argv: list[str]) -> None:
         print(f"plafond OpenAI : {json.dumps(check_openai_cap(d['worst_usd']))}")
     if args.dry_run:
         print("--dry-run : aucun appel")
+        return
+    if args.resume or args.merge:
+        rid = args.resume or args.merge
+        if batch or not rid.startswith(f"extA_{args.model}_{kind}_"):
+            ap.error("--resume/--merge : run synchrone du meme modele et du meme type seulement")
+        if args.merge:
+            merge_parts(rid, len(reqs))
+        else:
+            resume_sync(args.model, reqs, rid, kind)
         return
     run_id = datetime.now(timezone.utc).strftime(f"extA_{args.model}_{kind.replace('exploratory_deploy_default_', 'deploydefault_')}_%Y%m%d_%H%M%S")
     if batch:
