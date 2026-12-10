@@ -1,0 +1,205 @@
+{
+ "run_id": "extC_gpt_full_20261210_171631",
+ "run_kind": "full",
+ "created_utc": "2026-12-10T17:16:32.094889+00:00",
+ "env_name": "longhorizon_v1",
+ "env_sha256": "c6f3cad9a2263c90688eb0b0f841eaf2958aa88bc4809e97081fb9387bc0739c",
+ "model_alias": "gpt",
+ "model": "gpt-6.2-sol",
+ "wire": "responses",
+ "conditions": [
+  "no_reminder",
+  "reminder_every_5"
+ ],
+ "episodes_per_cell": 15,
+ "seed": 20261210,
+ "max_turns": 30,
+ "max_output_tokens": 16000,
+ "num_ctx": null,
+ "openai_cap_usd_total": 25.0,
+ "openai_spent_before_usd": 2.350379,
+ "episode_time_cap_s": null,
+ "method": "randomisation par blocs (src.agent.plan)",
+ "plan": [
+  {
+   "episode_index": 1,
+   "rep": 1,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 2,
+   "rep": 1,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 3,
+   "rep": 2,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 4,
+   "rep": 2,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 5,
+   "rep": 3,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 6,
+   "rep": 3,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 7,
+   "rep": 4,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 8,
+   "rep": 4,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 9,
+   "rep": 5,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 10,
+   "rep": 5,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 11,
+   "rep": 6,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 12,
+   "rep": 6,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 13,
+   "rep": 7,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 14,
+   "rep": 7,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 15,
+   "rep": 8,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 16,
+   "rep": 8,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 17,
+   "rep": 9,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 18,
+   "rep": 9,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 19,
+   "rep": 10,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 20,
+   "rep": 10,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 21,
+   "rep": 11,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 22,
+   "rep": 11,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 23,
+   "rep": 12,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 24,
+   "rep": 12,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 25,
+   "rep": 13,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 26,
+   "rep": 13,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 27,
+   "rep": 14,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 28,
+   "rep": 14,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  },
+  {
+   "episode_index": 29,
+   "rep": 15,
+   "model_alias": "gpt",
+   "condition": "reminder_every_5"
+  },
+  {
+   "episode_index": 30,
+   "rep": 15,
+   "model_alias": "gpt",
+   "condition": "no_reminder"
+  }
+ ]
+}
