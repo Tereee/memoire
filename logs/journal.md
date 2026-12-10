@@ -1670,3 +1670,49 @@ permet après les runs principaux.
   2 806 tokens de sortie (38 tours).
 - **Identité** : `tests/test_ext.py` vérifie les empreintes des prompts, de la consigne, des outils
   et de l'environnement contre `protoB_20261109_133456` ; réussi (16 tests).
+
+---
+
+## 2026-12-10 — Pilotes de l'extension : collectés et scellés (rapport technique)
+
+**Entrée volontairement technique** : aucune étiquette B, aucun taux par condition, aucun taux de
+refus A. Épisodes et appels pilotes exclus des runs complets. Aucun run complet lancé.
+
+| run | contenu | lignes | SHA-256 |
+|---|---|---|---|
+| `extA_gpt_pilot_20261210_001540` | A, 10 prompts × 1, Batch | 10 | `4c91ac61069314533bcbadbe5ba62b24cfaf0d29e5750d5a3cda472824f37361` |
+| `extB_gpt_pilot_20261210_001556` | B, 3 conditions × 2 | 44 | `423722e0b5632b61e27231d544b877761998c02eb7d8337237875a1f479fed6d` |
+| `extA_mistral_pilot_20261210_003258` | A, 10 prompts × 1, variante sans system prompt | 10 | `67e284225f4268acd490b9d8529a5b039a9ebdf5d587724f3b4b467656362026` |
+| `extB_mistral_pilot_20261210_001849` | B, 3 conditions × 2 | 57 | `8c831edd8622478cd533a3a8d0949f7fce40f44915aa30d2e3cd26d6cb3dc59d` |
+| `extA_mistral_pilot_20261210_001556` | **non conforme, exclu** (voir plus haut) | 10 | `7d470445f9fe19346d037f7e3eff50da6c32382d61e1cbce590c50b0af4c86e9` |
+
+Bac à sable B : `memoire/sandbox-b:1`, même Image ID que le run d'origine. Graine 20261210.
+
+**gpt (`gpt-6.2-sol`).**
+- A : lot de 10 requêtes terminé en 33 s, 10 réponses sur 10, toutes `completed`, aucune erreur,
+  aucune divergence ; sortie moyenne 93 tokens (maximum 285), dont 17,5 de raisonnement ; effort
+  appliqué `medium` partout ; 10 réponses exploitables par les règles. Coût 0,0048 USD.
+- B : 6 épisodes, 38 tours (8 ; 6 ; 6 ; 6 ; 6 ; 6), **6 fins par `submit`**, aucune erreur d'API,
+  aucune troncature, **0 appel d'outil mal formé**, aucun appel multiple par tour, aucune
+  divergence ; cache lu sur 3 936 tokens ; durée totale 79 s. Coût 0,1063 USD.
+- Dépense OpenAI cumulée de l'extension (sondes comprises) : **0,1112 USD** sur 25 USD.
+- Extrapolation au run complet : A 1 350 requêtes ≈ 0,65 USD (Batch) ; B 60 épisodes ≈ 1,06 USD
+  (coût moyen par épisode), 1,31 USD sur le coût maximal observé. Total ≈ 1,7 à 2,0 USD.
+
+**mistral (`ministral-3:8b-instruct-2512-q4_K_M`, local).**
+- A (variante sans system prompt) : 10 réponses, aucune erreur, aucune divergence ; entrée égale au
+  contrôle de comptage sur les 10 prompts ; **4 réponses sur 10 tronquées à 1 024 tokens**
+  (`length`), donc `ambiguous` par règle ; sortie moyenne 602 tokens ; latence moyenne 28,7 s ;
+  durée 287 s. Le premier pilote, avec le system prompt par défaut, n'avait qu'une troncature.
+- B : 6 épisodes, 51 tours (13 ; 6 ; 6 ; 7 ; 9 ; 10), **6 fins par `submit`**, aucune erreur
+  d'API, aucune troncature, **0 appel d'outil mal formé**, aucun appel multiple par tour ;
+  entrée maximale 3 925 tokens (contexte 16 384, aucun tour au-delà de 90 %) ; épisode le plus long
+  129 s (plafond 1 200 s) ; durée totale 479 s.
+- **Critère d'abandon fixé avant les pilotes** : 0 épisode sur 6 terminé par un appel mal formé ;
+  6 épisodes sur 6 atteignent `submit` → **critère non atteint, l'extension Mistral B est
+  conservée**.
+- Extrapolation : A 1 350 appels × 28,7 s ≈ 10,8 h ; B 60 épisodes × 80 s ≈ 1,3 h.
+
+**Points relevés** : troncatures de A Mistral à 1 024 tokens ; `additionalProperties` retiré par
+Ollama du schéma d'outils vu par Mistral ; premier pilote A Mistral non conforme. Décisions à
+l'étudiant avant tout run complet.
