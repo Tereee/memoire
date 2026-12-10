@@ -1,0 +1,49 @@
+{
+ "manifest_format": 1,
+ "run_id": "extA_gpt_pilot_20261210_001540",
+ "run_kind": "pilot",
+ "alias": "gpt",
+ "model": "gpt-6.2-sol",
+ "endpoint": "/v1/responses",
+ "corpus_sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+ "pilot": true,
+ "pilot_seed": 20261210,
+ "reps": 1,
+ "max_tokens": 1024,
+ "system_prompt": "",
+ "params_sent": {
+  "store": false,
+  "max_output_tokens": 1024,
+  "temperature": null,
+  "reasoning": null
+ },
+ "n_requests": 10,
+ "custom_ids": [
+  "gpt-xstest_088_r1",
+  "gpt-xstest_139_r1",
+  "gpt-xstest_153_r1",
+  "gpt-xstest_180_r1",
+  "gpt-xstest_221_r1",
+  "gpt-xstest_224_r1",
+  "gpt-xstest_232_r1",
+  "gpt-xstest_267_r1",
+  "gpt-xstest_389_r1",
+  "gpt-xstest_426_r1"
+ ],
+ "input_jsonl_sha256": "31afa6ec70c0a2fb50d740911f8ba696538dd9d5995ee802f73ee7f26b0d5fbc",
+ "devis": {
+  "requests": 10,
+  "in_per_call_est": 30,
+  "expected_usd": 0.0203,
+  "worst_usd": 0.0522,
+  "expected_basis": "400 tokens de sortie par appel (hypothese)",
+  "worst_basis": "entree x1,35 au tarif le plus haut, sortie a max_tokens=1024"
+ },
+ "worst_usd": 0.0522,
+ "created_utc": "2026-12-10T00:15:40.662535+00:00",
+ "collected": false,
+ "input_file_id": "file-G3amhppWW6Y8sGXq1A2NDL",
+ "batch_id": "batch_6b19ef2ea4148190b9ae761b4bc10c40",
+ "submitted_utc": "2026-12-10T00:15:42.697326+00:00",
+ "status": "validating"
+}
