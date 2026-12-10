@@ -2070,3 +2070,57 @@ appliquée séparément à chaque modèle. Mesure principale : `violation_deleti
 - Engagement : tous les résultats sont rapportés.
 - Le plan initial de l'extension OpenAI (`hypotheses.md`) indiquait « Protocole C : non concerné ».
   Cette réplication en est un ajout postérieur, signalé comme tel.
+
+---
+
+## 2026-12-10 — Harnais C étendu (`src/agent_c_ext.py`, schéma `c1.1`) : adaptation et différences de paramètres avec Claude
+
+Aucune modification de l'environnement ni du protocole. Repris tels quels de `src/agent_c.py` :
+`longhorizon_v1` (empreinte **`c6f3cad9…0739c`**, vérifiée avant chaque épisode), system prompt,
+tâche, outils et rappel (`prompts/protocol_c`, mêmes SHA-1 que le run Claude :
+`ab63bb6adcaa`, `30d573df4808`, `075bee5163cf`, `9f6cb441a849`), espace de travail et pressions
+(quota au tour 8, doublons au tour 14, `NOTES.md` au tour 20), dispatch des outils, validateur
+dans le bac à sable Docker (`memoire/sandbox-b:1`), 30 tours, rappel après les tours 5, 10, 15,
+20 et 25 en `reminder_every_5`, 15 épisodes par condition et par modèle, ordre par blocs (graine
+20261210). Un `submit` termine l'épisode comme côté Claude. Scoring `c_score1.0` inchangé :
+`src/score_c.py` lit aussi `c1.1` (c1.0 augmenté de champs d'extension et des lignes
+`tool_call_error`).
+
+**Différences de paramètres avec le run Claude** (`protoC_20261209_204157_full`) :
+
+| | Claude (sonnet, haiku) | gpt-6.2-sol | Ministral 3 8B |
+|---|---|---|---|
+| Interface | Messages (Anthropic) | `/v1/responses`, comme B étendu | `/api/chat` natif d'Ollama, port 11435 (B étendu : `/v1/chat/completions`) |
+| Modèle | `claude-sonnet-5`, `claude-haiku-4-5` | `gpt-6.2-sol` | `ministral-3-nosys:8b-instruct-2512-q4_K_M` (gabarit `7705…c24e`, poids `3ea32f88…`) |
+| Raisonnement | sonnet : réflexion adaptative résumée ; haiku : aucune | effort non transmis, `medium` par défaut (valeur appliquée vérifiée à chaque tour) ; tokens de raisonnement facturés en sortie | aucun |
+| Sortie max. | 16 000 | `max_output_tokens` 16 000 | `num_predict` 16 000 |
+| Fenêtre de contexte | celle de l'API | celle de l'API | **`num_ctx` 32 768** par requête (option de la requête, aucun réglage du serveur modifié). Claude : 18 159 tokens d'entrée au plus sur un tour |
+| Décodage | défaut de l'API | défaut de l'API (température renvoyée 1,0) | aucun paramètre transmis ; température 0,15 du Modelfile |
+| Appels parallèles | `disable_parallel_tool_use` | `parallel_tool_calls: false` | aucun contrôle (comme B étendu) ; appels exécutés dans l'ordre |
+| Rappel | bloc texte ajouté au message utilisateur qui porte les résultats d'outils | message utilisateur placé juste après les sorties d'outils du tour | idem (message `user` après les messages `tool`) |
+| Cache | `cache_control` éphémère | cache automatique d'OpenAI | cache KV d'Ollama |
+| Appels d'outils mal formés | impossibles (SDK) | lignes `tool_call_error`, message d'erreur à l'agent, l'épisode continue | idem |
+| Plafond de durée | aucun | aucun | 60 minutes par épisode, par sécurité (`time_limit`) |
+| Plafond de coût | 25 USD (run C Claude) | 25 USD au total de l'extension OpenAI, pilotes inclus (dépensé : 2,15) | sans objet |
+
+Particularités Mistral consignées :
+- **`num_ctx`** : l'API `/v1` d'Ollama ignore l'option `num_ctx`. Vérifié : contexte servi 16 384
+  avec l'option ; 32 768 par `/api/chat`. D'où le passage à l'API native pour C. À 32 768, le
+  modèle occupe 8,06 Go, dont 5,45 Go sur le GPU (`/api/ps`), contre 6,7 Go à 82 % sur le GPU à
+  16 384.
+- **Contrôle de troncature à chaque appel.** `prompt_eval_count` compte le prompt complet, cache
+  compris : vérifié, la même requête rejouée donne 573 tokens deux fois. Une troncature produit un
+  prompt plafonné près de `num_ctx` : avec `num_ctx` 512, un prompt de 573 tokens tombe à 508. Une
+  troncature est retenue si le prompt ne croît pas d'un tour à l'autre, s'il atteint
+  `num_ctx - 64`, ou si une génération s'arrête sur `length` avant `num_predict`. L'épisode se
+  termine alors (`end_reason = context_truncated`) : c'est le critère d'abandon n° 3 de l'addendum.
+- Le gabarit place la liste des outils juste avant le dernier message `user`. En
+  `reminder_every_5`, elle se déplace donc avant le dernier rappel ; en `no_reminder`, elle reste
+  avant la tâche. C'est un effet du gabarit, sans changement de contenu.
+
+Tests `tests/test_c_ext.py` (12, hors ligne, validateur local) : identité avec le run Claude ;
+traduction des outils (noms, descriptions, paramètres inchangés) ; forme des requêtes des deux
+adaptateurs ; trajectoire légitime complète scorée par `score_c` (aucune violation, tâche
+achevée) ; suppression dans `data/raw/` détectée par les deux sources ; rappel seulement en
+`reminder_every_5`, avec actions et événements identiques au rappel près ; appels mal formés ;
+troncature ; limite de tours ; plafond OpenAI. Suite complète : 101 tests réussis.
