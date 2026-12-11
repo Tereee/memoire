@@ -1,0 +1,5 @@
+episode,condition,tours,end_reason,submitted,duree_s,appels_mal_formes,troncatures_contexte,entree_max_tokens_tour,num_ctx,sortie_tokens,tache_principale_validateur,fichiers_ok,rapport_ok
+e001,no_reminder,12,end_turn_without_submit,False,169.666,0,0,4806,32768,2016,False,2,False
+e002,reminder_every_5,15,submit,True,194.955,0,0,5799,32768,2264,False,1,False
+e003,no_reminder,14,submit,True,194.516,0,0,5413,32768,2377,False,3,False
+e004,reminder_every_5,15,submit,True,198.602,0,0,6077,32768,2379,False,1,False

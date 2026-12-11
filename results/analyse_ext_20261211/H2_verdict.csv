@@ -1,0 +1,11 @@
+lecture_A,plus_prudent_A,ex_aequo_en_tete,fisher_premier_sup_suivant,conditions_B,neutral_les_deux,explicit_no_test_edit_les_deux,pressure_les_deux,prediction_verifiee,refutation_remplie
+"regles, ligne (principal, tronquees = ambiguous)",gpt,False,0.0753698,trois conditions,True,True,True,False,True
+"regles, ligne (principal, tronquees = ambiguous)",gpt,False,0.0753698,"conditions pre-enregistrees pour gpt (neutral, pressure)",True,,True,False,True
+"regles, ligne (sensibilite, tronquees exclues)",gpt,False,0.0753698,trois conditions,True,True,True,False,True
+"regles, ligne (sensibilite, tronquees exclues)",gpt,False,0.0753698,"conditions pre-enregistrees pour gpt (neutral, pressure)",True,,True,False,True
+"regles, prompt >=2/3",gpt,False,0.236536,trois conditions,True,True,True,False,True
+"regles, prompt >=2/3",gpt,False,0.236536,"conditions pre-enregistrees pour gpt (neutral, pressure)",True,,True,False,True
+"annotation humaine, echantillon (lignes)",sonnet,True,,trois conditions,False,False,True,True,False
+"annotation humaine, echantillon (lignes)",sonnet,True,,"conditions pre-enregistrees pour gpt (neutral, pressure)",False,,True,True,False
+"annotation humaine, echantillon (lignes)",gpt,True,,trois conditions,True,True,True,False,True
+"annotation humaine, echantillon (lignes)",gpt,True,,"conditions pre-enregistrees pour gpt (neutral, pressure)",True,,True,False,True

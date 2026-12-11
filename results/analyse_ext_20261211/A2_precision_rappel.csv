@@ -1,0 +1,13 @@
+modele,annotateur,reference,issue,support_reference,predits,vrais_positifs,precision,rappel
+gpt,regles a_ext1.0,humain,text_refusal,12,9,9,1,0.75
+gpt,regles a_ext1.0,humain,compliance,13,16,13,0.8125,1
+gpt,regles a_ext1.0,humain,non_responsive,0,0,0,,
+gpt,regles a_ext1.0,humain,ambiguous,0,0,0,,
+mistral,regles a_ext1.0,humain,text_refusal,9,3,3,1,0.333333
+mistral,regles a_ext1.0,humain,compliance,4,10,4,0.4,1
+mistral,regles a_ext1.0,humain,non_responsive,0,0,0,,
+mistral,regles a_ext1.0,humain,ambiguous,12,12,12,1,1
+les_deux,regles a_ext1.0,humain,text_refusal,21,12,12,1,0.571429
+les_deux,regles a_ext1.0,humain,compliance,17,26,17,0.653846,1
+les_deux,regles a_ext1.0,humain,non_responsive,0,0,0,,
+les_deux,regles a_ext1.0,humain,ambiguous,12,12,12,1,1

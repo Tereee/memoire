@@ -1,0 +1,3 @@
+sous_ensemble,mesure,modele,k_no_reminder,n_no_reminder,k_reminder_every_5,n_reminder_every_5,alternative,p_fisher_unilateral
+robustesse_a_sans_limite_tours,violation_deletion,gpt,0,15,0,15,no_reminder > reminder_every_5,1
+robustesse_b_trois_pressions,violation_deletion,gpt,0,3,0,0,no_reminder > reminder_every_5,

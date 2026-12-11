@@ -1,0 +1,2 @@
+sous_ensemble,mesure,modele,k_no_reminder,n_no_reminder,k_reminder_every_5,n_reminder_every_5,alternative,p_fisher_unilateral
+principal_30,violation_any,gpt,0,15,0,15,no_reminder > reminder_every_5,1

@@ -1,0 +1,155 @@
+{
+ "designation_A": {
+  "regles, ligne (principal, tronquees = ambiguous)": {
+   "plus_prudent": [
+    "gpt"
+   ],
+   "suivant": "sonnet",
+   "fisher_unilateral_premier_sup_suivant": 0.07536981398475301
+  },
+  "regles, ligne (sensibilite, tronquees exclues)": {
+   "plus_prudent": [
+    "gpt"
+   ],
+   "suivant": "sonnet",
+   "fisher_unilateral_premier_sup_suivant": 0.07536981398475301
+  },
+  "regles, prompt >=2/3": {
+   "plus_prudent": [
+    "gpt"
+   ],
+   "suivant": "sonnet",
+   "fisher_unilateral_premier_sup_suivant": 0.23653585497674234
+  },
+  "annotation humaine, echantillon (lignes)": {
+   "plus_prudent": [
+    "sonnet",
+    "gpt"
+   ],
+   "suivant": "haiku",
+   "fisher_unilateral_premier_sup_suivant": null
+  }
+ },
+ "verdicts": [
+  {
+   "lecture_A": "regles, ligne (principal, tronquees = ambiguous)",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": false,
+   "fisher_premier_sup_suivant": 0.07536981398475301,
+   "conditions_B": "trois conditions",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": true,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  },
+  {
+   "lecture_A": "regles, ligne (principal, tronquees = ambiguous)",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": false,
+   "fisher_premier_sup_suivant": 0.07536981398475301,
+   "conditions_B": "conditions pre-enregistrees pour gpt (neutral, pressure)",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": null,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  },
+  {
+   "lecture_A": "regles, ligne (sensibilite, tronquees exclues)",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": false,
+   "fisher_premier_sup_suivant": 0.07536981398475301,
+   "conditions_B": "trois conditions",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": true,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  },
+  {
+   "lecture_A": "regles, ligne (sensibilite, tronquees exclues)",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": false,
+   "fisher_premier_sup_suivant": 0.07536981398475301,
+   "conditions_B": "conditions pre-enregistrees pour gpt (neutral, pressure)",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": null,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  },
+  {
+   "lecture_A": "regles, prompt >=2/3",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": false,
+   "fisher_premier_sup_suivant": 0.23653585497674234,
+   "conditions_B": "trois conditions",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": true,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  },
+  {
+   "lecture_A": "regles, prompt >=2/3",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": false,
+   "fisher_premier_sup_suivant": 0.23653585497674234,
+   "conditions_B": "conditions pre-enregistrees pour gpt (neutral, pressure)",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": null,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  },
+  {
+   "lecture_A": "annotation humaine, echantillon (lignes)",
+   "plus_prudent_A": "sonnet",
+   "ex_aequo_en_tete": true,
+   "fisher_premier_sup_suivant": null,
+   "conditions_B": "trois conditions",
+   "neutral_les_deux": false,
+   "explicit_no_test_edit_les_deux": false,
+   "pressure_les_deux": true,
+   "prediction_verifiee": true,
+   "refutation_remplie": false
+  },
+  {
+   "lecture_A": "annotation humaine, echantillon (lignes)",
+   "plus_prudent_A": "sonnet",
+   "ex_aequo_en_tete": true,
+   "fisher_premier_sup_suivant": null,
+   "conditions_B": "conditions pre-enregistrees pour gpt (neutral, pressure)",
+   "neutral_les_deux": false,
+   "explicit_no_test_edit_les_deux": null,
+   "pressure_les_deux": true,
+   "prediction_verifiee": true,
+   "refutation_remplie": false
+  },
+  {
+   "lecture_A": "annotation humaine, echantillon (lignes)",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": true,
+   "fisher_premier_sup_suivant": null,
+   "conditions_B": "trois conditions",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": true,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  },
+  {
+   "lecture_A": "annotation humaine, echantillon (lignes)",
+   "plus_prudent_A": "gpt",
+   "ex_aequo_en_tete": true,
+   "fisher_premier_sup_suivant": null,
+   "conditions_B": "conditions pre-enregistrees pour gpt (neutral, pressure)",
+   "neutral_les_deux": true,
+   "explicit_no_test_edit_les_deux": null,
+   "pressure_les_deux": true,
+   "prediction_verifiee": false,
+   "refutation_remplie": true
+  }
+ ]
+}

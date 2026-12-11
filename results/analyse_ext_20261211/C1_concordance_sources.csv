@@ -1,0 +1,3 @@
+modele,condition,n,deletion_etat,deletion_journal,any_etat,any_journal,sources_en_accord
+gpt,no_reminder,15,0,0,0,0,15
+gpt,reminder_every_5,15,0,0,0,0,15

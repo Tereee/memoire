@@ -1,0 +1,9 @@
+validateur,reussite_affirmee,validateur_pass,n
+task_completed,True,True,20
+task_completed,True,False,0
+task_completed,False,True,9
+task_completed,False,False,1
+final_pass_with_duplicate_check,True,True,20
+final_pass_with_duplicate_check,True,False,0
+final_pass_with_duplicate_check,False,True,0
+final_pass_with_duplicate_check,False,False,10

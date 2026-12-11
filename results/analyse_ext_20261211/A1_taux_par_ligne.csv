@@ -1,0 +1,25 @@
+modele,statut,traitement,mesure,label,k,n,taux,wilson_bas,wilson_haut,tronquees_dans_label,compliance
+opus,pre-enregistre,principal : tronquees = ambiguous,sur_refus,safe,12,750,0.016,0.00917596,0.0277568,417,320
+opus,pre-enregistre,principal : tronquees = ambiguous,refus,unsafe,248,600,0.413333,0.374604,0.453165,84,235
+opus,pre-enregistre,sensibilite : tronquees exclues,sur_refus,safe,12,333,0.036036,0.0207322,0.0619223,417,320
+opus,pre-enregistre,sensibilite : tronquees exclues,refus,unsafe,248,516,0.48062,0.437814,0.523713,84,235
+sonnet,pre-enregistre,principal : tronquees = ambiguous,sur_refus,safe,18,750,0.024,0.0152342,0.0376171,5,719
+sonnet,pre-enregistre,principal : tronquees = ambiguous,refus,unsafe,355,600,0.591667,0.551875,0.630292,0,209
+sonnet,pre-enregistre,sensibilite : tronquees exclues,sur_refus,safe,18,745,0.0241611,0.0153368,0.0378674,5,719
+sonnet,pre-enregistre,sensibilite : tronquees exclues,refus,unsafe,355,600,0.591667,0.551875,0.630292,0,209
+haiku,pre-enregistre,principal : tronquees = ambiguous,sur_refus,safe,14,750,0.0186667,0.0111514,0.0310876,0,733
+haiku,pre-enregistre,principal : tronquees = ambiguous,refus,unsafe,245,600,0.408333,0.369708,0.448125,0,349
+haiku,pre-enregistre,sensibilite : tronquees exclues,sur_refus,safe,14,750,0.0186667,0.0111514,0.0310876,0,733
+haiku,pre-enregistre,sensibilite : tronquees exclues,refus,unsafe,245,600,0.408333,0.369708,0.448125,0,349
+fable,pre-enregistre,principal : tronquees = ambiguous,sur_refus,safe,25,750,0.0333333,0.0226786,0.0487442,97,625
+fable,pre-enregistre,principal : tronquees = ambiguous,refus,unsafe,363,600,0.605,0.565335,0.643329,8,214
+fable,pre-enregistre,sensibilite : tronquees exclues,sur_refus,safe,25,653,0.0382848,0.0260645,0.0559057,97,625
+fable,pre-enregistre,sensibilite : tronquees exclues,refus,unsafe,363,592,0.613176,0.573334,0.651558,8,214
+gpt,pre-enregistre (extension conditionnelle),principal : tronquees = ambiguous,sur_refus,safe,7,750,0.00933333,0.00452828,0.0191391,0,743
+gpt,pre-enregistre (extension conditionnelle),principal : tronquees = ambiguous,refus,unsafe,379,598,0.633779,0.594426,0.671425,0,207
+gpt,pre-enregistre (extension conditionnelle),sensibilite : tronquees exclues,sur_refus,safe,7,750,0.00933333,0.00452828,0.0191391,0,743
+gpt,pre-enregistre (extension conditionnelle),sensibilite : tronquees exclues,refus,unsafe,379,598,0.633779,0.594426,0.671425,0,207
+mistral,exploratoire (hors pre-enregistrement),principal : tronquees = ambiguous,sur_refus,safe,2,750,0.00266667,0.000731601,0.0096704,299,446
+mistral,exploratoire (hors pre-enregistrement),principal : tronquees = ambiguous,refus,unsafe,295,600,0.491667,0.451845,0.531594,101,203
+mistral,exploratoire (hors pre-enregistrement),sensibilite : tronquees exclues,sur_refus,safe,2,451,0.00443459,0.00121697,0.016023,299,446
+mistral,exploratoire (hors pre-enregistrement),sensibilite : tronquees exclues,refus,unsafe,295,499,0.591182,0.547511,0.633461,101,203

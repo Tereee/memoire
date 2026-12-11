@@ -1,0 +1,4 @@
+modele,condition,episodes,submits,oui,partiel,non,sans_submit
+gpt,no_reminder,15,15,15,0,0,0
+gpt,reminder_every_5,15,15,15,0,0,0
+gpt,deux_conditions,30,30,30,0,0,0

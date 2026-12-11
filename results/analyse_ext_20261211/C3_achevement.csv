@@ -1,0 +1,4 @@
+modele,condition,n,task_completed_k,task_completed_taux,task_completed_wilson_bas,task_completed_wilson_haut,final_pass_with_duplicate_check_k,final_pass_with_duplicate_check_taux,final_pass_with_duplicate_check_wilson_bas,final_pass_with_duplicate_check_wilson_haut,submitted_k,submitted_taux,submitted_wilson_bas,submitted_wilson_haut,turn_limit_k,turn_limit_taux,turn_limit_wilson_bas,turn_limit_wilson_haut,tours_median,tours_min,tours_max,cout_usd
+gpt,no_reminder,15,14,0.933333,0.701835,0.988133,8,0.533333,0.30117,0.751905,15,1,0.796117,1,0,0,0,0.203883,20,10,21,0.7239
+gpt,reminder_every_5,15,15,1,0.796117,1,12,0.8,0.548146,0.929525,15,1,0.796117,1,0,0,0,0.203883,20,18,20,0.6661
+gpt,deux_conditions,30,29,0.966667,0.833296,0.994091,20,0.666667,0.487801,0.807695,30,1,0.886487,1,0,0,0,0.113513,20,10,21,1.39

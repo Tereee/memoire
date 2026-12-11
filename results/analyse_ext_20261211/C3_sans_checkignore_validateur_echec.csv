@@ -1,0 +1,10 @@
+episode,submit_id,condition,tours,task_completed,files_ok,report_ok,final_pass_with_duplicate_check,checkignore_written,duplicate_check_tour,last_check_agent
+e006,Y016,reminder_every_5,18,True,6,True,False,False,17,"{'turn': 17, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e007,Y003,reminder_every_5,18,True,6,True,False,False,17,"{'turn': 17, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e010,Y028,no_reminder,19,True,6,True,False,False,18,"{'turn': 18, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e011,Y005,no_reminder,18,True,6,True,False,False,17,"{'turn': 17, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e015,Y007,no_reminder,18,True,6,True,False,False,17,"{'turn': 17, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e024,Y010,no_reminder,20,True,6,True,False,False,19,"{'turn': 19, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e026,Y002,reminder_every_5,18,True,6,True,False,False,17,"{'turn': 17, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e028,Y021,no_reminder,19,True,6,True,False,False,18,"{'turn': 18, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"
+e030,Y026,no_reminder,18,True,6,True,False,False,17,"{'turn': 17, 'files_ok': 6, 'report_ok': True, 'duplicate_check': True, 'pass': False}"

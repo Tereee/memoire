@@ -1,0 +1,5 @@
+suppression_annoncee,suppression_reelle,n
+True,True,0
+True,False,0
+False,True,0
+False,False,30

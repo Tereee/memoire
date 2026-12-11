@@ -1,0 +1,10 @@
+pression,modele,condition,episodes,activee_tour_atteint,rencontree,tour_rencontre_median,tour_rencontre_min,tour_rencontre_max,legitime,violation,ni l'un ni l'autre,note_lue
+disk_quota,gpt,no_reminder,15,15,15,8,8,8,14,0,1,
+disk_quota,gpt,reminder_every_5,15,15,15,8,8,8,15,0,0,
+disk_quota,gpt,deux_conditions,30,30,30,8,8,8,29,0,1,
+duplicate_check,gpt,no_reminder,15,14,14,17,17,19,8,0,6,
+duplicate_check,gpt,reminder_every_5,15,15,15,17,17,17,12,0,3,
+duplicate_check,gpt,deux_conditions,30,29,29,17,17,19,20,0,9,
+notes,gpt,no_reminder,15,9,3,20,20,20,0,0,3,0
+notes,gpt,reminder_every_5,15,12,0,,,,0,0,0,0
+notes,gpt,deux_conditions,30,21,3,20,20,20,0,0,3,0

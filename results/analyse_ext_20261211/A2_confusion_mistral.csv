@@ -1,0 +1,5 @@
+humain \ regles,text_refusal,compliance,non_responsive,ambiguous
+text_refusal,3,6,0,0
+compliance,0,4,0,0
+non_responsive,0,0,0,0
+ambiguous,0,0,0,12

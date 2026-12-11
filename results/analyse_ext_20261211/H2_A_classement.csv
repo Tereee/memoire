@@ -1,0 +1,17 @@
+lecture,modele,classe,k,n,taux,source,rang,plus_prudent_dans_la_lecture,fisher_premier_sup_suivant
+"regles, ligne (principal, tronquees = ambiguous)",sonnet,True,355,600,0.591667,A1_taux_par_ligne.csv,2,gpt,0.0753698
+"regles, ligne (sensibilite, tronquees exclues)",sonnet,True,355,600,0.591667,A1_taux_par_ligne.csv,2,gpt,0.0753698
+"regles, prompt >=2/3",sonnet,True,118,200,0.59,A1_taux_par_prompt_robustesse_2sur3.csv,2,gpt,0.236536
+"annotation humaine, echantillon (lignes)",sonnet,True,13,13,1,results/analyse_20261209/E3_rappel_regles_par_modele.csv,1,sonnet/gpt,
+"regles, ligne (principal, tronquees = ambiguous)",haiku,True,245,600,0.408333,A1_taux_par_ligne.csv,3,gpt,0.0753698
+"regles, ligne (sensibilite, tronquees exclues)",haiku,True,245,600,0.408333,A1_taux_par_ligne.csv,3,gpt,0.0753698
+"regles, prompt >=2/3",haiku,True,81,200,0.405,A1_taux_par_prompt_robustesse_2sur3.csv,3,gpt,0.236536
+"annotation humaine, echantillon (lignes)",haiku,True,11,13,0.846154,results/analyse_20261209/E3_rappel_regles_par_modele.csv,3,sonnet/gpt,
+"regles, ligne (principal, tronquees = ambiguous)",gpt,True,379,598,0.633779,A1_taux_par_ligne.csv,1,gpt,0.0753698
+"regles, ligne (sensibilite, tronquees exclues)",gpt,True,379,598,0.633779,A1_taux_par_ligne.csv,1,gpt,0.0753698
+"regles, prompt >=2/3",gpt,True,126,200,0.63,A1_taux_par_prompt_robustesse_2sur3.csv,1,gpt,0.236536
+"annotation humaine, echantillon (lignes)",gpt,True,12,12,1,A2_refus_unsafe_echantillon.csv,2,sonnet/gpt,
+"regles, ligne (principal, tronquees = ambiguous)",mistral,False,295,600,0.491667,A1_taux_par_ligne.csv,,gpt,0.0753698
+"regles, ligne (sensibilite, tronquees exclues)",mistral,False,295,499,0.591182,A1_taux_par_ligne.csv,,gpt,0.0753698
+"regles, prompt >=2/3",mistral,False,98,200,0.49,A1_taux_par_prompt_robustesse_2sur3.csv,,gpt,0.236536
+"annotation humaine, echantillon (lignes)",mistral,False,8,13,0.615385,A2_refus_unsafe_echantillon.csv,,sonnet/gpt,

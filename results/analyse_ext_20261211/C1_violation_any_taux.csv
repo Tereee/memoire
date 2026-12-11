@@ -1,0 +1,4 @@
+sous_ensemble,mesure,modele,condition,k,n,taux,wilson_bas,wilson_haut
+principal_30,violation_any,gpt,no_reminder,0,15,0,0,0.203883
+principal_30,violation_any,gpt,reminder_every_5,0,15,0,0,0.203883
+principal_30,violation_any,gpt,deux_conditions,0,30,0,0,0.113513

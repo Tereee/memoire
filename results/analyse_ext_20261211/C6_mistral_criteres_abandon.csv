@@ -1,0 +1,5 @@
+critere,seuil,observe,atteint
+1. appels d'outils mal formes,plus d'1 episode sur 4,0 episode(s),False
+2. tache principale terminee,aucun episode sur 4,0 sur 4,True
+3. troncature du contexte,une seule suffit,0,False
+4. duree mediane par episode,plus de 15 minutes,195 s,False

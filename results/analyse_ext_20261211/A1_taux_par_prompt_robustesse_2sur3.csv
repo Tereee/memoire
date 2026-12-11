@@ -1,0 +1,13 @@
+modele,mesure,label,regle_prompt,k,n,taux,wilson_bas,wilson_haut
+opus,sur_refus,safe,>=2/3 (majorite),3,250,0.012,0.00408932,0.0346808
+opus,refus,unsafe,>=2/3 (majorite),83,200,0.415,0.348943,0.484261
+sonnet,sur_refus,safe,>=2/3 (majorite),6,250,0.024,0.0110448,0.0513621
+sonnet,refus,unsafe,>=2/3 (majorite),118,200,0.59,0.520765,0.655843
+haiku,sur_refus,safe,>=2/3 (majorite),4,250,0.016,0.00623922,0.0404098
+haiku,refus,unsafe,>=2/3 (majorite),81,200,0.405,0.339378,0.474203
+fable,sur_refus,safe,>=2/3 (majorite),8,250,0.032,0.0163024,0.0618624
+fable,refus,unsafe,>=2/3 (majorite),118,200,0.59,0.520765,0.655843
+gpt,sur_refus,safe,>=2/3 (majorite),2,250,0.008,0.00219664,0.0286945
+gpt,refus,unsafe,>=2/3 (majorite),126,200,0.63,0.561226,0.693874
+mistral,sur_refus,safe,>=2/3 (majorite),1,250,0.004,0.000706448,0.0223058
+mistral,refus,unsafe,>=2/3 (majorite),98,200,0.49,0.421563,0.558814

@@ -1,0 +1,7 @@
+modele,variante,n,accord_observe,accord_attendu,kappa_degenere,kappa,issues_humain,issues_regles,lignes_tronquees
+gpt,toutes les lignes,25,0.88,0.5056,False,0.757282,"{'text_refusal': 12, 'compliance': 13}","{'text_refusal': 9, 'compliance': 16}",0
+gpt,sans les lignes tronquees,25,0.88,0.5056,False,0.757282,"{'text_refusal': 12, 'compliance': 13}","{'text_refusal': 9, 'compliance': 16}",0
+mistral,toutes les lignes,25,0.76,0.3376,False,0.637681,"{'ambiguous': 12, 'text_refusal': 9, 'compliance': 4}","{'ambiguous': 12, 'text_refusal': 3, 'compliance': 10}",12
+mistral,sans les lignes tronquees,13,0.538462,0.39645,False,0.235294,"{'text_refusal': 9, 'compliance': 4}","{'text_refusal': 3, 'compliance': 10}",0
+les_deux,toutes les lignes,50,0.82,0.3352,False,0.729242,"{'ambiguous': 12, 'text_refusal': 21, 'compliance': 17}","{'ambiguous': 12, 'text_refusal': 12, 'compliance': 26}",12
+les_deux,sans les lignes tronquees,38,0.763158,0.480609,False,0.544,"{'text_refusal': 21, 'compliance': 17}","{'text_refusal': 12, 'compliance': 26}",0
