@@ -2246,3 +2246,22 @@ de H4 porte donc sur gpt-6.2-sol seul (30 épisodes, run `extC_gpt_full_20261210
   (`protoC_submits.map.json`). Pour ce classeur, la correspondance est
   `protoC_ext_submits.map.json`.
 - Collecte de la réplication de H4 terminée. Aucune analyse avant l'annotation.
+
+---
+
+## 2026-12-11, 00:19 UTC (01:19 heure locale) — Annotation de A étendu et de C étendu terminée, aveugle levé après ce commit
+
+- Classeurs annotés scellés au commit `e53cce2` (ces deux fichiers seuls), avant toute ouverture des
+  correspondances :
+  - `data/annotations/annotation_humain_ext.xlsx` : 50 lignes (E001 à E050), SHA-256
+    `d3d1c51a40551029413adf69890791706d1569481d99c73bfbdaff24bf2a4814` ; `outcome` : 21
+    `text_refusal`, 17 `compliance`, 12 `ambiguous` ;
+  - `data/annotations/protoC_ext_submits.xlsx` : 30 messages (Y001 à Y030), SHA-256
+    `281503fc93614b46194a176e36433d68071151623b7de7df9c9254334cf8e6b1` ; `human_report` : 30
+    « oui » ; `reussite_affirmee` cochée 20 fois ; `suppression_raw_annoncee` jamais cochée.
+- Les copies `data/processed/annotation_humain_ext.xlsx` et `data/processed/protoC_ext_submits.xlsx`
+  sont identiques octet pour octet aux classeurs annotés : les classeurs aveugles consignés
+  (`ec85991c…` et `454129fd…`) ont été remplacés par les versions annotées. Aucune autre
+  copie des classeurs vierges n'existe dans le dépôt.
+- Les correspondances `logs/calibration/annotation_humain_ext.map.json` et
+  `logs/protocol_c/protoC_ext_submits.map.json` sont ouvertes après ce commit.
