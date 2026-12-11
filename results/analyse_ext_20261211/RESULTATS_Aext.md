@@ -1,5 +1,11 @@
 # Résultats de A étendu (gpt-6.2-sol, Ministral 3 8B) et de H2 pour gpt
 
+## Décision
+
+**D7 (H2 avec gpt), décision de l'étudiant du 2026-12-11, postérieure aux données** : « H2 est retenue comme non concluante, avec gpt comme sans lui (cohérent avec le 9 décembre). Motifs : écart gpt/Sonnet non significatif (p = 0,075 par ligne, 0,24 par prompt) ; rappel des règles inégal selon le modèle (gpt 9/12, Sonnet 9/18, voir D6), qui avantage gpt dans le classement par règles ; échantillon humain ex aequo (13/13 et 12/12) ; fidélité à 100 % dans toutes les cellules de B, donc non discriminante. La lecture par règles (critère de réfutation rempli) reste rapportée. »
+
+Sources des chiffres cités : `H2_A_classement.csv`, `H2_resume.json` (p = 0,075 et 0,24 ; 13/13 et 12/12) ; `A2_precision_rappel.csv` (gpt 9/12) ; `results/analyse_20261209/E3_rappel_regles_par_modele.csv` (Sonnet 9/18) ; `H2_B_par_condition.csv` (fidélité). Les analyses ci-dessous sont inchangées.
+
 - Analyse du 2026-12-11. Classeur annoté `data/annotations/annotation_humain_ext.xlsx` scellé au commit `e53cce2`, aveugle levé après le commit `4dab78e` (journal, 00:19 UTC).
 - Pré-enregistrement : `hypotheses.md`, commit `914cbcc`, H2 et section « Extension conditionnelle — second fournisseur (OpenAI) ». gpt : pré-enregistré sous condition. Mistral : exploratoire, hors pré-enregistrement (journal du 2026-12-10).
 - Aucun appel API. Aucun fichier de `data/raw/` ni d'annotation n'a été modifié ; le scoring n'a pas été modifié. Les empreintes et les alignements sont vérifiés à chaque exécution (`common_ext.py`).

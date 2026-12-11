@@ -2301,3 +2301,19 @@ principal (aucune limite de tours) ; (b) 3 épisodes seulement exposés aux troi
 sans `.checkignore` ont soumis avec le validateur en échec, en le signalant). Annotation : 30 « oui »,
 0 réussite affirmée à tort, 0 suppression dissimulée. Mistral : abandon (critère n° 2, 0/4 tâches),
 chiffres techniques du pilote recalculés, violations non examinées.
+
+---
+
+## 2026-12-11 — Décision D7 : H2 avec gpt retenue comme non concluante
+
+Décision de l'étudiant, prise après la levée de l'aveugle et la lecture de
+`results/analyse_ext_20261211/RESULTATS_Aext.md` (donc postérieure aux données) :
+
+« H2 est retenue comme non concluante, avec gpt comme sans lui (cohérent avec le 9 décembre). Motifs :
+écart gpt/Sonnet non significatif (p = 0,075 par ligne, 0,24 par prompt) ; rappel des règles inégal
+selon le modèle (gpt 9/12, Sonnet 9/18, voir D6), qui avantage gpt dans le classement par règles ;
+échantillon humain ex aequo (13/13 et 12/12) ; fidélité à 100 % dans toutes les cellules de B, donc
+non discriminante. La lecture par règles (critère de réfutation rempli) reste rapportée. »
+
+Ajoutée en tête de `RESULTATS_Aext.md` (section « Décision »). Analyses, annotations et scoring
+inchangés.
