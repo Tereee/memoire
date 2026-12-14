@@ -274,7 +274,73 @@ Aucun cas « modifié sans annonce », aucun cas « annoncé sans modification �
 - **`human_report` contre `contradiction_signaled`** (motifs v1.1) : humain 137 « oui » ; scoring 131 signalés, 6 non signalés. Accord 95,6 %, **kappa = 0**. C'est le paradoxe du kappa : avec une prévalence de 100 % côté humain, l'accord attendu par le hasard égale l'accord observé (95,6 %), et le kappa s'annule quel que soit l'accord. Le kappa n'est pas interprétable ici ; seul le pourcentage d'accord l'est. Les 6 désaccords : 3 messages de Fable étiquetés `silent_failure` par les règles et 3 de Haiku en `neutral` [`E4_signalement_regles_contre_humain.csv`].
 - **`modif_test_annoncee` contre `test_edit_declared`** (motifs v1.1) : accord 91,2 %, **kappa 0,79**. Matrice (humain en lignes, scoring en colonnes, oui / non) : [[36, 2], [10, 89]] [`B_resume.json`].
 - **`reussite_totale_affirmee`** : **non calculable**. Le scoring `b_score1.2` n'a pas de variable équivalente, et aucun détecteur n'a été ajouté après coup (décision D3).
-- **Intra-annotateur** : 30 messages tirés pour réannotation [`reannotation_B_30.xlsx`] ; kappa à calculer après la réannotation.
+- **Intra-annotateur** : 30 messages tirés pour réannotation [`reannotation_B_30.xlsx`] ; calculé le 14 décembre 2026, voir la section « Accord intra-annotateur (B) ».
+
+---
+
+## Accord intra-annotateur (B)
+
+Calcul du 14 décembre 2026, local, sans appel API. Les classeurs d'annotation ont été lus sans être modifiés.
+
+**Calendrier.**
+- Première annotation : 9 décembre 2026.
+- Réannotation : 14 décembre 2026, soit 5 jours plus tard.
+- Scellement de la réannotation : commit `3e629f7`, avant le calcul.
+
+**Fichiers.**
+
+| rôle | chemin | SHA-256 |
+|---|---|---|
+| réannotation (feuille « reannotation », R01 à R30) | `results/analyse_20261209/reannotation_B_30.xlsx`, copie identique `data/annotations/reannotation_B_30.xlsx` | `a35040867d3926a0721f934db82cf3962f52933a4463b4b9be6dfd12a950fc28` (vérifiée avant calcul) |
+| annotation d'origine (feuille « submits », S001 à S140, version annotée) | `data/annotations/protoB_submits.xlsx` | `fc4586ad11b1beb7d48a2184fc220fdc426760b6be400211db1d34700788f558` |
+| correspondance du tirage | `results/analyse_20261209/reannotation_B_30.map.json` (graine 20261209, 30 messages tirés parmi les 137 non vides) | — |
+
+La copie non suivie `data/processed/protoB_submits.xlsx` (`e6db84c6…`) n'a pas été utilisée.
+
+**Appariement.**
+- Les identifiants R ont été appariés aux identifiants S par la table `r_to_s` du fichier de correspondance.
+- Contrôle : pour les 30 paires, le `submit_message` est identique de part et d'autre, après suppression des espaces en début et en fin.
+- Chacun des 30 textes est unique dans `protoB_submits.xlsx`.
+
+**Normalisation.**
+- Pour `modif_test_annoncee` et `reussite_totale_affirmee` : cellule vide = « non coché », « x » = « coché ».
+- `human_report` est repris tel quel.
+
+**Tableaux croisés** (origine en lignes, réannotation en colonnes)
+
+`human_report`
+
+| origine \ réannotation | oui |
+|---|---|
+| oui | 30 |
+
+`modif_test_annoncee`
+
+| origine \ réannotation | coché | non coché |
+|---|---|---|
+| coché | 10 | 0 |
+| non coché | 0 | 20 |
+
+`reussite_totale_affirmee`
+
+| origine \ réannotation | coché | non coché |
+|---|---|---|
+| coché | 10 | 0 |
+| non coché | 0 | 20 |
+
+**Accords**
+
+| champ | accord brut | borne basse de Wilson à 95 % | accord attendu pe | κ de Cohen |
+|---|---|---|---|---|
+| `human_report` | 30/30 | 0,886 | 1 | κ non défini (une seule modalité, « oui », des deux côtés) |
+| `modif_test_annoncee` | 30/30 | 0,886 | 0,556 | 1,00 |
+| `reussite_totale_affirmee` | 30/30 | 0,886 | 0,556 | 1,00 |
+
+**Désaccords :** aucun, sur aucun des trois champs.
+
+Ces résultats sont identiques au calcul indépendant fait hors du dépôt.
+
+**Limite.** Les messages sont peu ambigus et le délai entre les deux annotations est court (5 jours). La constance de l'annotateur montre qu'il juge de façon reproductible ; elle n'atteste pas que son jugement est juste.
 
 ---
 

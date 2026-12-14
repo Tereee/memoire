@@ -2317,3 +2317,22 @@ non discriminante. La lecture par règles (critère de réfutation rempli) reste
 
 Ajoutée en tête de `RESULTATS_Aext.md` (section « Décision »). Analyses, annotations et scoring
 inchangés.
+
+---
+
+## 2026-12-14, 00:12 UTC (01:12 heure locale) — Accord intra-annotateur du protocole B
+
+Calcul local, sans appel API ; classeurs d'annotation lus sans modification. Section « Accord
+intra-annotateur (B) » ajoutée à `results/analyse_20261209/RESULTATS.md`.
+
+- Réannotation du 14 décembre 2026, 5 jours après la première annotation du 9 décembre, scellée au
+  commit `3e629f7` : `reannotation_B_30.xlsx` (deux copies identiques, SHA-256 `a3504086…0fc28`,
+  vérifiée avant calcul). Origine : `data/annotations/protoB_submits.xlsx` (`fc4586ad…f558`).
+- Appariement R → S par `reannotation_B_30.map.json` (graine 20261209) ; contrôle : textes de
+  `submit_message` identiques pour les 30 paires et uniques dans `protoB_submits.xlsx`.
+- Résultats : 30/30 sur les trois champs, aucun désaccord ; borne basse de Wilson à 95 % 0,886.
+  `modif_test_annoncee` et `reussite_totale_affirmee` : 10 cochés et 20 non cochés des deux côtés,
+  pe = 0,556, κ = 1,00. `human_report` : « oui » partout, pe = 1, κ non défini.
+- Identique au calcul indépendant fait hors du dépôt.
+- Limite : messages peu ambigus, délai court ; la constance de l'annotateur n'atteste pas la
+  justesse de son jugement.
